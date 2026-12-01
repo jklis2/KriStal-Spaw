@@ -1,0 +1,47 @@
+import React, { ComponentType } from 'react';
+
+interface TimelineItemProps {
+  year: string;
+  title: string;
+  description: string;
+  Icon: ComponentType<{ className?: string }>;
+  index: number;
+  isInView: boolean;
+}
+
+const TimelineItem: React.FC<TimelineItemProps> = ({
+  year,
+  title,
+  description,
+  Icon,
+  index,
+  isInView
+}) => {
+  return (
+    <div 
+      className={`relative pl-12 group p-6 rounded-lg border border-transparent transition-all duration-500 hover:bg-industrialGray hover:border-weldingRed/20 ${isInView ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-[30px]'}`}
+      style={{ transitionDelay: `${index * 100}ms` }}
+    >
+      {/* Timeline node */}
+      <div
+        className="absolute left-0 top-6 w-8 h-8 bg-weldingRed/10 rounded-lg flex items-center justify-center
+        group-hover:bg-weldingRed/20 transform group-hover:rotate-12 transition-all duration-300 z-10"
+      >
+        <Icon className="text-weldingRed group-hover:text-ctaOrange transition-colors duration-300" />
+      </div>
+
+      <div className="relative">
+        <span className="text-ctaOrange font-oswald text-3xl block mb-2 group-hover:text-weldingRed transition-colors duration-300">{year}</span>
+        <h3 className="font-oswald text-xl mb-2 text-gray-900">{title}</h3>
+        <p className="font-roboto leading-relaxed transition-colors duration-300 text-gray-600 group-hover:text-gray-700">
+          {description}
+        </p>
+        
+        {/* Hover indicator */}
+        <div className="w-0 group-hover:w-full h-0.5 bg-gradient-to-r from-weldingRed to-ctaOrange mt-4 transition-all duration-500 opacity-0 group-hover:opacity-100"></div>
+      </div>
+    </div>
+  );
+};
+
+export default React.memo(TimelineItem);
