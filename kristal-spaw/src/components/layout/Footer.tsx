@@ -1,10 +1,10 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
+import { business } from "@/lib/site";
 import { FaFacebook, FaInstagram, FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock } from "react-icons/fa";
 
 export default function Footer() {
+  const { address, telephone, phoneHref, email, hours } = business;
   return (
     <footer className="relative border-t-2 border-weldingRed bg-white text-gray-900">
       {/* Decorative element */}
@@ -18,7 +18,7 @@ export default function Footer() {
             <div className="rounded-xl bg-zinc-900 flex items-center justify-center" style={{width: '140px', height: '140px'}}>
               <Image 
                 src="/logo.svg" 
-                alt="KRISTAL-SPAW Logo" 
+                alt=""
                 width={130}
                 height={130}
                 className="w-full h-full p-1 drop-shadow-md"
@@ -46,18 +46,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
           {/* Contact info */}
           <div className="space-y-6">
-            <h3 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
+            <h2 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
               Kontakt
-              <div className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange"></div>
-            </h3>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange" aria-hidden="true" />
+            </h2>
             <div className="font-roboto space-y-5">
               <div className={`flex items-start gap-4 group hover:translate-x-1 transition-all duration-300`}>
                 <div className="p-3 rounded-lg flex-shrink-0 group-hover:bg-weldingRed group-hover:text-white transition-all duration-300 bg-industrialGray">
                   <FaMapMarkerAlt className="text-weldingRed group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-1 text-gray-900">Adres</h4>
-                  <p className="text-gray-600">ul. Pogodna 8, 34-311 Tresna</p>
+                  <p className="font-medium mb-1 text-gray-900">Adres</p>
+                  <p className="text-gray-600">{address.streetAddress}, {address.postalCode} {address.addressLocality}</p>
                 </div>
               </div>
               
@@ -66,8 +66,8 @@ export default function Footer() {
                   <FaPhone className="text-weldingRed group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-1 text-gray-900">Telefon</h4>
-                  <p className="text-gray-600"><a href="tel:+48513485664" className="hover:text-ctaOrange transition-colors duration-300">+48 513 485 664</a></p>
+                  <p className="font-medium mb-1 text-gray-900">Telefon</p>
+                  <p className="text-gray-600"><a href={phoneHref} className="hover:text-ctaOrange transition-colors duration-300">{telephone}</a></p>
                 </div>
               </div>
               
@@ -76,8 +76,8 @@ export default function Footer() {
                   <FaEnvelope className="text-weldingRed group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-1 text-gray-900">Email</h4>
-                  <p className="text-gray-600"><a href="mailto:krzysiekraczka08@gmail.com" className="hover:text-ctaOrange transition-colors duration-300">krzysiekraczka08@gmail.com</a></p>
+                  <p className="font-medium mb-1 text-gray-900">E-mail</p>
+                  <p className="text-gray-600"><a href={`mailto:${email}`} className="hover:text-ctaOrange transition-colors duration-300">{email}</a></p>
                 </div>
               </div>
               
@@ -86,9 +86,10 @@ export default function Footer() {
                   <FaClock className="text-weldingRed group-hover:text-white transition-colors duration-300" />
                 </div>
                 <div>
-                  <h4 className="font-medium mb-1 text-gray-900">Godziny pracy</h4>
-                  <p className="text-gray-600">Pon-Pt: 8:00 - 16:00</p>
-                  <p className="text-gray-600">Sobota: 9:00 - 14:00</p>
+                  <p className="font-medium mb-1 text-gray-900">Godziny pracy</p>
+                  {hours.map(({ label, opens, closes }) => (
+                    <p key={label} className="text-gray-600">{label}: {opens}–{closes}</p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -96,22 +97,22 @@ export default function Footer() {
           
           {/* Quick links */}
           <div className="space-y-6">
-            <h3 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
+            <h2 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
               Szybkie linki
-              <div className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange"></div>
-            </h3>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange" aria-hidden="true" />
+            </h2>
             <nav aria-label="Linki w stopce" className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
               <Link 
-                href="/" 
+                href="/" prefetch={false}
                 className="font-roboto inline-flex items-center hover:translate-x-2 hover:text-ctaOrange transition-all duration-300 text-gray-700"
               >
                 <span className="mr-2 text-weldingRed">→</span>
-                Home
+                Start
               </Link>
               {["Oferta", "Galeria", "Blog", "FAQ", "Kontakt"].map((item) => (
                 <Link
                   key={item}
-                  href={`/${item.toLowerCase().replace(" ", "-")}`}
+                  href={`/${item.toLowerCase().replace(" ", "-")}`} prefetch={false}
                   className="font-roboto inline-flex items-center hover:translate-x-2 hover:text-ctaOrange transition-all duration-300 text-gray-700"
                 >
                   <span className="mr-2 text-weldingRed">→</span>
@@ -121,11 +122,11 @@ export default function Footer() {
             </nav>
             
             <div className="mt-8 p-4 rounded-lg bg-industrialGray">
-              <h4 className="font-oswald text-lg font-bold mb-2 text-gray-900">Potrzebujesz wyceny?</h4>
+              <h3 className="font-oswald text-lg font-bold mb-2 text-gray-900">Potrzebujesz wyceny?</h3>
               <p className="text-sm mb-4 text-gray-600">
                 Skontaktuj się z nami, aby otrzymać bezpłatną wycenę Twojego projektu.
               </p>
-              <Link href="/kontakt" className="inline-block bg-weldingRed text-white px-4 py-2 rounded font-medium hover:bg-ctaOrange transition-all duration-300">
+              <Link href="/kontakt" prefetch={false} className="inline-block bg-weldingRed text-white px-4 py-2 rounded font-medium hover:bg-ctaOrange transition-all duration-300">
                   Zapytaj o wycenę
               </Link>
             </div>
@@ -133,10 +134,10 @@ export default function Footer() {
           
           {/* Social media and newsletter */}
           <div className="space-y-6">
-            <h3 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
+            <h2 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
               Bądźmy w kontakcie
-              <div className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange"></div>
-            </h3>
+              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange" aria-hidden="true" />
+            </h2>
             
             {/* Social media */}
             <div className="flex gap-4 mb-8">
@@ -145,7 +146,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-lg hover:bg-weldingRed hover:text-white hover:scale-110 transition-all duration-300 bg-industrialGray"
-                aria-label="Odwiedź nasz profil na Facebooku"
+                aria-label="Facebook"
               >
                 <FaFacebook className="text-xl text-weldingRed hover:text-white transition-colors duration-300" />
               </Link>
@@ -154,7 +155,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-lg hover:bg-weldingRed hover:text-white hover:scale-110 transition-all duration-300 bg-industrialGray"
-                aria-label="Odwiedź nasz profil na Instagramie"
+                aria-label="Instagram"
               >
                 <FaInstagram className="text-xl text-weldingRed hover:text-white transition-colors duration-300" />
               </Link>
@@ -163,7 +164,7 @@ export default function Footer() {
             
             {/* Newsletter */}
             <div className="p-6 rounded-lg bg-industrialGray">
-              <h4 className="font-oswald text-lg font-bold mb-2 text-gray-900">Newsletter</h4>
+              <h3 className="font-oswald text-lg font-bold mb-2 text-gray-900">Newsletter</h3>
               <p className="text-sm mb-4 text-gray-600">
                 Zapisz się, aby otrzymywać najnowsze informacje i promocje.
               </p>
@@ -195,13 +196,13 @@ export default function Footer() {
             </p>
             <div className="flex space-x-6">
               <Link 
-                href="/polityka-prywatnosci" 
+                href="/polityka-prywatnosci" prefetch={false}
                 className="text-sm hover:text-ctaOrange transition-colors duration-300 text-gray-600"
               >
                 Polityka prywatności
               </Link>
               <Link 
-                href="/regulamin" 
+                href="/regulamin" prefetch={false}
                 className="text-sm hover:text-ctaOrange transition-colors duration-300 text-gray-600"
               >
                 Regulamin

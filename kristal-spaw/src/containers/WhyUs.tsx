@@ -8,7 +8,8 @@ import FeatureCard from "@/components/ui/FeatureCard";
 export default function WhyUs() {
   return (
     <section
-      className="py-24 relative overflow-hidden bg-white content-auto"
+      id="o-nas"
+      className="py-24 relative overflow-hidden bg-white content-auto scroll-mt-24"
     >
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-gradient-to-br from-weldingRed/5 to-transparent rounded-full blur-3xl"></div>
       <div className="absolute bottom-0 left-0 w-1/4 h-1/4 bg-gradient-to-tr from-ctaOrange/5 to-transparent rounded-full blur-3xl"></div>
@@ -50,8 +51,8 @@ export default function WhyUs() {
           ))}
         </div>
         <div className="text-center mt-16">
-          <CTAButton href="/o-nas" icon={<FaArrowRight />}>
-            Poznaj nas lepiej
+          <CTAButton href="/oferta" icon={<FaArrowRight />}>
+            Sprawdź ofertę konstrukcji stalowych
           </CTAButton>
         </div>
       </div>

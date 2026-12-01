@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
     imgOptConcurrency: 1,
     optimizePackageImports: ['react-icons', 'framer-motion'],
   },
+  async redirects() {
+    return [
+      { source: '/o-nas', destination: '/#o-nas', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

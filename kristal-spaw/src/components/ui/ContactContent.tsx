@@ -1,46 +1,14 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { FaEnvelope, FaMapMarkedAlt } from "react-icons/fa";
 import ContactForm from "@/containers/ContactForm";
 import ContactInfo from "@/containers/ContactInfo";
+import ContactMap from "@/components/ui/ContactMap";
 
 export default function ContactContent() {
-  const [shouldLoadMap, setShouldLoadMap] = useState(false);
-  const mapContainerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const mapContainer = mapContainerRef.current;
-
-    if (!mapContainer) {
-      return;
-    }
-
-    if (typeof IntersectionObserver === "undefined") {
-      setShouldLoadMap(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShouldLoadMap(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "100px" }
-    );
-
-    observer.observe(mapContainer);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
       <section
         id="kontakt"
-        className="py-24 relative overflow-hidden"
+        className="py-24 relative overflow-hidden scroll-mt-16"
         aria-labelledby="contact-heading"
       >
         <div
@@ -65,7 +33,7 @@ export default function ContactContent() {
             id="contact-heading"
             className="text-3xl md:text-4xl font-oswald mb-4 text-gray-900"
           >
-            Jesteśmy do Twojej dyspozycji
+            Formularz wyceny i dane kontaktowe
           </h2>
         </div>
 
@@ -128,34 +96,7 @@ export default function ContactContent() {
             </h2>
           </header>
 
-          <div
-            ref={mapContainerRef}
-            className="rounded-lg overflow-hidden border transition-all duration-300 bg-white border-gray-200 hover:border-weldingRed/30 shadow-sm"
-            aria-label="Mapa lokalizacji firmy KriStal-Spaw"
-          >
-            <div className="aspect-[21/9] relative">
-              {shouldLoadMap ? (
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5156.889898578675!2d19.212404945663295!3d49.740071191372664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47169d60ef992f79%3A0xe045b92dd3eda56b!2sKriStal-Spaw%20Krzysztof%20R%C4%85czka!5e0!3m2!1spl!2spl!4v1779439707769!5m2!1spl!2spl"
-                  title="Mapa dojazdu do KriStal-Spaw"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0"
-                />
-              ) : (
-                <div
-                  className="absolute inset-0 flex items-center justify-center bg-gray-100"
-                  aria-hidden="true"
-                >
-                  <FaMapMarkedAlt className="text-weldingRed text-4xl animate-pulse" />
-                </div>
-              )}
-            </div>
-          </div>
+          <ContactMap />
         </div>
       </section>
     </>

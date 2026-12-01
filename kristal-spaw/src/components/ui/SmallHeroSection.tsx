@@ -17,10 +17,11 @@ export default function SmallHeroSection({
       <div className="absolute inset-0 w-full h-full scale-105">
         <Image
           src={imageSrc}
-          alt={title}
+          alt=""
           fill
           priority
-          sizes="(max-width: 640px) 640px, (max-width: 1024px) 1024px, 100vw"
+          fetchPriority="high"
+          sizes="100vw"
           quality={65}
           className="object-cover brightness-75 transform md:animate-slow-zoom"
         />

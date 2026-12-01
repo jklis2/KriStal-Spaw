@@ -10,10 +10,11 @@ export default function Hero() {
         <div className="relative w-full h-full">
           <Image
             src="/images/weldingHero.webp"
-            alt="Profesjonalne spawalnictwo - KRISTAL-SPAW"
+            alt=""
             fill
             priority
-            sizes="(max-width: 640px) 640px, (max-width: 1024px) 1024px, 100vw"
+            fetchPriority="high"
+            sizes="100vw"
             quality={65}
             className="object-cover w-full h-full brightness-75 scale-105 transform md:animate-slow-zoom"
           />
@@ -43,7 +44,7 @@ export default function Hero() {
         
         {/* CTA buttons */}
         <div className="flex flex-wrap justify-center gap-4 mt-8 mb-16">
-          <Link href="/galeria" className="group">
+          <Link href="/galeria" prefetch={false} className="group">
             <div className="relative inline-flex items-center gap-2 bg-weldingRed text-white px-8 py-4 text-lg font-roboto font-semibold 
                 rounded-lg transform hover:-translate-y-1 hover:shadow-lg hover:shadow-weldingRed/50 
                 transition-all duration-300 overflow-hidden">
@@ -53,7 +54,7 @@ export default function Hero() {
             </div>
           </Link>
 
-          <Link href="/kontakt" className="group">
+          <Link href="/kontakt" prefetch={false} className="group">
             <div className="relative inline-flex items-center gap-2 bg-transparent text-white border-2 border-white/80 px-8 py-4 text-lg font-roboto font-semibold 
                 rounded-lg transform hover:-translate-y-1 hover:border-ctaOrange hover:text-ctaOrange
                 transition-all duration-300">

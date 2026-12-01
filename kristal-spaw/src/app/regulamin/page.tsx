@@ -1,4 +1,6 @@
-import React from 'react';
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/regulamin");
 
 export default function Terms() {
   return (

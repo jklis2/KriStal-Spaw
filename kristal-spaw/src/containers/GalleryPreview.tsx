@@ -31,7 +31,7 @@ export default function GalleryPreview() {
               }
               alt={galleryItems[0].alt}
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(min-width: 1536px) 728px, (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 48px)"
               quality={70}
               loading="lazy"
               className="object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
@@ -53,7 +53,7 @@ export default function GalleryPreview() {
                   href="/galeria"
                   className="inline-flex items-center gap-2 bg-weldingRed/90 hover:bg-weldingRed text-white px-4 py-2 rounded-lg transition-all duration-300"
                 >
-                  <span>Więcej zdjęć</span>
+                  <span>Zobacz galerię realizacji</span>
                   <FaArrowRight className="text-sm" aria-hidden="true" />
                 </Link>
               </div>
@@ -74,7 +74,7 @@ export default function GalleryPreview() {
                   }
                   alt={img.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(min-width: 1536px) 728px, (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 48px)"
                   quality={65}
                   loading="lazy"
                   className="object-cover transform group-hover:scale-105 transition-transform duration-500"

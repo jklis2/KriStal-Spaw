@@ -195,7 +195,7 @@ export default function GalleryContent({
             id="gallery-heading"
             className="text-3xl md:text-4xl font-oswald mb-4 text-gray-900"
           >
-            Przeglądaj nasze najlepsze projekty
+            Zdjęcia realizacji według kategorii
           </h2>
 
           <p className="max-w-2xl mx-auto mb-8 text-gray-600">
@@ -436,7 +436,7 @@ export default function GalleryContent({
                   key={activeItem.image}
                   {...lightboxImageOptions}
                   src={activeItem.image}
-                  alt={`${activeItem.title} - ${activeItem.category}`}
+                  alt={activeItem.title}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"

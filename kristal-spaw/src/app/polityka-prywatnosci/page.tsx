@@ -1,4 +1,6 @@
-import React from 'react';
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("/polityka-prywatnosci");
 
 export default function PrivacyPolicy() {
   return (

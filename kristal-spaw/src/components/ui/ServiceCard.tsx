@@ -58,16 +58,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
         {description}
       </p>
       
-      <div className="mt-auto pt-4 border-t border-dashed flex justify-between items-center border-gray-300">
-        <span className="text-sm font-medium text-gray-600">
-          {linkText}
+      <Link
+        href={linkHref}
+        className="group/arrow mt-auto pt-4 border-t border-dashed flex justify-between items-center border-gray-300"
+      >
+        <span className="text-sm font-medium text-gray-600">{linkText}</span>
+        <span className="p-2 rounded-full group-hover/arrow:bg-weldingRed transition-all duration-300 bg-industrialGray">
+          <FaArrowRight className="text-weldingRed group-hover/arrow:text-white transition-colors duration-300" aria-hidden="true" />
         </span>
-        <Link href={linkHref} className="group/arrow" aria-label={`${linkText} - ${title}`}>
-          <div className="p-2 rounded-full group-hover/arrow:bg-weldingRed transition-all duration-300 bg-industrialGray">
-            <FaArrowRight className="text-weldingRed group-hover/arrow:text-white transition-colors duration-300" aria-hidden="true" />
-          </div>
-        </Link>
-      </div>
+      </Link>
     </div>
   );
 };

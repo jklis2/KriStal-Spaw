@@ -6,35 +6,35 @@ import {
   FaPhone,
 } from "react-icons/fa";
 
-const PHONE_NUMBER = "+48 513 485 664";
-const PHONE_HREF = "tel:+48513485664";
-const EMAIL_ADDRESS = "krzysiekraczka08@gmail.com";
-const EMAIL_HREF = `mailto:${EMAIL_ADDRESS}`;
+import { business } from "@/lib/site";
+
+const { telephone, phoneHref, email, address, hours } = business;
+const emailHref = `mailto:${email}`;
 
 const contactItems = [
   {
     icon: FaPhone,
     title: "Telefon",
-    content: PHONE_NUMBER,
-    href: PHONE_HREF,
-    ariaLabel: `Zadzwoń pod numer ${PHONE_NUMBER}`,
+    content: telephone,
+    href: phoneHref,
+    ariaLabel: `Zadzwoń pod numer ${telephone}`,
   },
   {
     icon: FaEnvelope,
     title: "Email",
-    content: EMAIL_ADDRESS,
-    href: EMAIL_HREF,
-    ariaLabel: `Wyślij email na adres ${EMAIL_ADDRESS}`,
+    content: email,
+    href: emailHref,
+    ariaLabel: `Wyślij email na adres ${email}`,
   },
   {
     icon: FaMapMarkerAlt,
     title: "Adres",
-    content: "ul. Pogodna 8\n34-311 Tresna",
+    content: `${address.streetAddress}\n${address.postalCode} ${address.addressLocality}`,
   },
   {
     icon: FaClock,
     title: "Godziny Otwarcia",
-    content: "Poniedziałek - Piątek: 8:00 - 16:00\nSobota: 9:00 - 14:00",
+    content: hours.map(({ label, opens, closes }) => `${label}: ${opens}–${closes}`).join("\n"),
   },
 ];
 
@@ -64,8 +64,7 @@ export default function ContactInfo() {
         />
 
         <p className="font-roboto mb-8 text-gray-600">
-          Skontaktuj się z nami, aby omówić Twój projekt. Jesteśmy dostępni od
-          poniedziałku do piątku w godzinach 8:00-16:00.
+          Skontaktuj się z nami, aby omówić swój projekt.
         </p>
       </div>
 
@@ -84,9 +83,9 @@ export default function ContactInfo() {
             </div>
 
             <div className="flex-1">
-              <h3 className="font-oswald text-xl mb-1 transition-colors duration-300 group-hover:text-weldingRed text-gray-900">
+              <p className="font-oswald text-xl mb-1 transition-colors duration-300 group-hover:text-weldingRed text-gray-900">
                 {item.title}
-              </h3>
+              </p>
 
               {item.href ? (
                 <a
@@ -126,8 +125,8 @@ export default function ContactInfo() {
         </p>
 
         <a
-          href={PHONE_HREF}
-          aria-label={`Zadzwoń teraz pod numer ${PHONE_NUMBER}`}
+          href={phoneHref}
+          aria-label={`Zadzwoń teraz pod numer ${telephone}`}
           className="inline-flex items-center px-6 py-3 bg-weldingRed text-white font-oswald
                    rounded-lg transition-all duration-300 hover:bg-ctaOrange hover:scale-[1.03] active:scale-[0.98]
                    group relative overflow-hidden"

@@ -2,12 +2,7 @@ import { FaArrowRight, FaTools } from "react-icons/fa";
 import OfferCard from "@/components/ui/OfferCard";
 import SectionHeader from "@/components/ui/SectionHeader";
 import CTAButton from "@/components/ui/CTAButton";
-
-interface OfferItem {
-  title: string;
-  description: string;
-  image: string;
-}
+import type { OfferItem } from "@/consts/offerItems";
 
 interface OfferContentProps {
   offers: OfferItem[];
@@ -31,8 +26,9 @@ export default function OfferContent({ offers }: OfferContentProps) {
           <div className="grid md:grid-cols-2 gap-12">
             {offers.map((offer, index) => (
               <div
-                key={index}
-                className="animate-fade-up"
+                key={offer.id}
+                id={offer.id}
+                className="animate-fade-up scroll-mt-24"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <OfferCard {...offer} />

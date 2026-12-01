@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaQuestionCircle } from "react-icons/fa";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 
@@ -40,13 +41,13 @@ export default function FAQContent({ faqItems }: FAQContentProps) {
             id="faq-heading"
             className="text-3xl md:text-4xl font-oswald mb-4 text-gray-900"
           >
-            Masz pytania? My mamy odpowiedzi!
+            Wycena, montaż i realizacja zamówień
           </h2>
 
           <p className="max-w-2xl mx-auto text-gray-600">
             Poniżej znajdziesz odpowiedzi na najczęściej zadawane pytania
             dotyczące naszych usług i produktów. Jeśli nie znajdziesz odpowiedzi
-            na swoje pytanie, skontaktuj się z nami bezpośrednio.
+            na swoje pytanie, <Link href="/kontakt" className="underline hover:text-weldingRed">skontaktuj się z nami</Link>.
           </p>
         </header>
 

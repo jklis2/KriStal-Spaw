@@ -20,7 +20,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
   index = 0,
   onOpen,
 }) => {
-  const imageDescription = `${title} - ${category}`;
+  const imageDescription = title;
   const imageCountLabel = `${imageCount} ${
     imageCount === 1
       ? "zdjęcie"

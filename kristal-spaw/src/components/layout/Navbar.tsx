@@ -74,11 +74,10 @@ export default function Navbar() {
               <div className="rounded-xl bg-zinc-900 flex items-center justify-center" style={{width: scrolled ? '64px' : '74px', height: scrolled ? '64px' : '74px'}}>
                 <Image 
                   src="/logo.svg" 
-                  alt="KRISTAL-SPAW Logo" 
+                  alt=""
                   width={scrolled ? 60 : 70}
                   height={scrolled ? 60 : 70}
                   className="w-full h-full p-1 transition-all duration-300 drop-shadow-md"
-                  priority
                 />
               </div>
               
@@ -103,7 +102,7 @@ export default function Navbar() {
             href="/" 
             className={`font-roboto text-sm lg:text-base xl:text-lg font-medium transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-ctaOrange after:transition-all whitespace-nowrap ${pathname === '/' ? 'text-ctaOrange after:w-full' : 'hover:text-ctaOrange after:w-0 hover:after:w-full'}`}
           >
-            Home
+            Start
           </Link>
           {["Oferta", "Galeria", "Blog", "FAQ", "Kontakt"].map((item) => {
             const itemPath = `/${item.toLowerCase().replace(" ", "-")}`;
@@ -112,6 +111,8 @@ export default function Navbar() {
               <Link
                 key={item}
                 href={itemPath}
+                aria-current={isActive ? "page" : undefined}
+                prefetch={false}
                 className={`font-roboto text-sm lg:text-base xl:text-lg font-medium transition-all duration-300 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-ctaOrange after:transition-all whitespace-nowrap ${isActive ? 'text-ctaOrange after:w-full' : 'hover:text-ctaOrange after:w-0 hover:after:w-full'}`}
               >
                 {item}
@@ -147,6 +148,7 @@ export default function Navbar() {
           isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
         } bg-white/95 backdrop-blur-md`}
         style={{ height: '100vh' }}
+        inert={!isOpen}
       >
         <div className="fixed top-0 left-0 right-0 flex items-center justify-between px-6 py-4 border-b border-weldingRed/30 bg-white/95 backdrop-blur-md">
           <p className="text-xl font-bold text-gray-900">
@@ -169,7 +171,7 @@ export default function Navbar() {
             <span className="w-8 h-8 flex items-center justify-center rounded-full bg-weldingRed/10 text-weldingRed">
               <FiHome className="text-xl" />
             </span>
-            Home
+            Start
           </Link>
           {["Oferta", "Galeria", "Blog", "FAQ", "Kontakt"].map((item, index) => {
             const itemPath = `/${item.toLowerCase().replace(" ", "-")}`;
@@ -178,6 +180,8 @@ export default function Navbar() {
               <Link
                 key={item}
                 href={itemPath}
+                aria-current={isActive ? "page" : undefined}
+                prefetch={false}
                 className={`font-roboto p-4 my-1 rounded-lg transition-all duration-300 flex items-center gap-3 ${isActive ? 'bg-industrialGray text-ctaOrange' : 'text-gray-900 hover:bg-industrialGray hover:text-ctaOrange'}`}
 
               >

@@ -13,12 +13,12 @@ export default function Services() {
       <div className="absolute bottom-0 right-0 w-64 h-64 bg-ctaOrange/5 rounded-full filter blur-3xl"></div>
       <div className="container mx-auto px-6 relative">
         <SectionHeader
-          title="Czym się zajmujemy?"
+          title="Usługi spawalnicze i ślusarskie"
           subtitle="NASZE USŁUGI"
         >
           Oferujemy kompleksowe usługi spawalnicze i ślusarskie dla klientów
-          indywidualnych i firm. Każdy projekt traktujemy z najwyższą
-          starannością.
+          indywidualnych i firm w województwach śląskim i małopolskim.
+          Każdy projekt traktujemy z najwyższą starannością.
         </SectionHeader>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {servicesItems.map((service, index) => (
@@ -28,6 +28,8 @@ export default function Services() {
               description={service.description}
               Icon={service.Icon}
               index={index}
+              linkHref={service.href}
+              linkText={service.linkText}
             />
           ))}
         </div>

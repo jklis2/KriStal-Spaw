@@ -1,21 +1,15 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 
-interface OfferCardProps {
-  title: string;
-  description: string;
-  image: string;
-}
+import type { OfferItem } from "@/consts/offerItems";
 
 function OfferCard({
   title,
   description,
   image,
-}: OfferCardProps) {
+  imageAlt,
+}: OfferItem) {
   return (
     <div
       className="group relative rounded-lg overflow-hidden border
@@ -29,10 +23,10 @@ function OfferCard({
       <div className="aspect-video relative">
         <Image
           src={image}
-          alt={title}
+          alt={imageAlt}
           fill
           loading="lazy"
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(min-width: 1280px) 590px, (min-width: 768px) calc((100vw - 96px) / 2), calc(100vw - 48px)"
           quality={70}
           className="object-cover transform group-hover:scale-105 transition-transform duration-500"
         />
@@ -52,11 +46,11 @@ function OfferCard({
         <p className="font-roboto mb-6 leading-relaxed text-gray-600">
           {description}
         </p>
-        <Link href="/kontakt" className="w-full py-4 px-8 font-oswald text-lg rounded-lg
+        <Link href="/kontakt#kontakt" className="w-full py-4 px-8 font-oswald text-lg rounded-lg
                transition-all duration-300 flex items-center justify-center group/btn bg-weldingRed hover:bg-ctaOrange text-white"
-          aria-label={`Dowiedz się więcej o: ${title}`}
+          aria-label={`Zapytaj o wycenę: ${title}`}
         >
-          <span>Dowiedz się więcej</span>
+          <span>Zapytaj o wycenę</span>
           <FaArrowRight className="ml-2 transform group-hover/btn:translate-x-2 transition-transform duration-300" aria-hidden="true" />
         </Link>
       </div>
@@ -65,4 +59,4 @@ function OfferCard({
   );
 }
 
-export default React.memo(OfferCard);
+export default OfferCard;
