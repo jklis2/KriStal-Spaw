@@ -5,6 +5,7 @@ import Image from "next/image";
 
 interface GalleryCardProps {
   title: string;
+  imageAlt: string;
   category: string;
   image: string;
   imageCount: number;
@@ -14,13 +15,13 @@ interface GalleryCardProps {
 
 const GalleryCard: React.FC<GalleryCardProps> = ({
   title,
+  imageAlt,
   category,
   image,
   imageCount,
   index = 0,
   onOpen,
 }) => {
-  const imageDescription = title;
   const imageCountLabel = `${imageCount} ${
     imageCount === 1
       ? "zdjęcie"
@@ -35,7 +36,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
       className="group relative overflow-hidden rounded-lg
                hover:shadow-xl hover:shadow-weldingRed/10 transition-all duration-300 animate-fade-up bg-white shadow-md"
       style={{ animationDelay: `${index * 50}ms` }}
-      aria-label={imageDescription}
+      aria-label={imageAlt}
       itemScope
       itemType="https://schema.org/ImageObject"
     >
@@ -43,12 +44,12 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
         type="button"
         onClick={onOpen}
         className="block w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-weldingRed focus-visible:ring-offset-2"
-        aria-label={`Powiększ zdjęcie: ${imageDescription}, ${imageCountLabel}`}
+        aria-label={`Powiększ zdjęcie: ${imageAlt}, ${imageCountLabel}`}
       >
         <figure className="aspect-square relative m-0">
           <Image
             src={image}
-            alt={imageDescription}
+            alt={imageAlt}
             fill
             loading="lazy"
             decoding="async"
@@ -59,7 +60,7 @@ const GalleryCard: React.FC<GalleryCardProps> = ({
           />
 
           <figcaption className="sr-only" itemProp="caption">
-            {imageDescription}
+            {title}
           </figcaption>
 
           <div

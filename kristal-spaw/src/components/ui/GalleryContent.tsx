@@ -257,6 +257,7 @@ export default function GalleryContent({
               <li key={item.id}>
                 <GalleryCard
                   title={item.title}
+                  imageAlt={item.imageAlt}
                   category={item.category}
                   image={item.images[0]}
                   imageCount={item.images.length}
@@ -436,7 +437,7 @@ export default function GalleryContent({
                   key={activeItem.image}
                   {...lightboxImageOptions}
                   src={activeItem.image}
-                  alt={activeItem.title}
+                  alt={activeItem.imageAlt}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
