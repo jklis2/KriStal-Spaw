@@ -10,8 +10,8 @@ export const business = {
     addressLocality: "Tresna",
   },
   hours: [
-    { label: "Poniedziałek–piątek", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "16:00" },
-    { label: "Sobota", days: ["Saturday"], opens: "09:00", closes: "14:00" },
+    { label: "Poniedziałek–piątek", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "15:00" },
+    { label: "Sobota", days: ["Saturday"], opens: "08:00", closes: "13:00" },
   ],
   regions: ["śląskie", "małopolskie"],
 } as const;
