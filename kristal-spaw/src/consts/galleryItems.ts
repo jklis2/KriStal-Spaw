@@ -59,7 +59,79 @@ export const galleryItems: GalleryItem[] = [
       "/portfolio/realizacja_31/WhatsApp Image 2026-09-11 at 18.59.07.webp"
     ]
   },
-    {
+  {
+  "id": 43,
+  "title": "Balustrada w stylu harfa, montowana do stopni śrubą dwugwintową,  przechodzącą przez strop z uchwytami bocznymi, całość harfy skręcona z poreczą 50x30, tworząca bezpieczną balustradę na piętrze. Tralki 30x30 w podporach poręczy, oraz uchwytach montażowych, skręcona śrubami dociskowymi nierdzewnymi, całość malowana w kolorze czarny mat, precyzyjny pomiar początkowy, pozwolił uchwycić całość harfy w takim wykonaniu.",
+  "imageAlt": "Balustrada typu harfa na piętrze",
+  "category": "Balustrady",
+  "images": [
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.17 (1).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.17.jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.18 (1).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.18 (2).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.18 (3).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.18 (4).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.18.jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.19.jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.37.jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.38 (1).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.38 (2).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.38.jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.39 (1).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.39 (2).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.39 (3).jpeg",
+    "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.39.jpeg"
+  ]
+},
+  {
+  "id": 39,
+  "title": "Balustrady wewnętrzne w stylu loftowym, słupki z profilu 40x40, pionowe tralki z profilu 20x20 z poręczą 50x30 w kolorze czarny mat, stopy wykończone eleganckimi prostokątnymi rozetami maskującymi połączony z końcowym precyzyjnym montażem.",
+  "imageAlt": "Balustrady wewnętrzne w stylu loftowym",
+  "category": "Balustrady",
+  "images": [
+    "/portfolio/realizacja_39/WhatsApp Image 2026-12-20 at 11.51.40.jpeg",
+    "/portfolio/realizacja_39/WhatsApp Image 2026-12-20 at 11.51.41 (1).jpeg",
+    "/portfolio/realizacja_39/WhatsApp Image 2026-12-20 at 11.51.41 (2).jpeg",
+    "/portfolio/realizacja_39/WhatsApp Image 2026-12-20 at 11.51.41 (3).jpeg",
+    "/portfolio/realizacja_39/WhatsApp Image 2026-12-20 at 11.51.41.jpeg"
+  ]
+},
+{
+  "id": 40,
+  "title": "Brama dwuskrzydłowa z furtką oraz dopasowanymi do gruntu przęsłami ogrodzeniowymi w kolorze antracyt mat, wysokość 150cm, profil wypełniający palisady poziomej 120x20, rama profil 60x40, całość ocynkowana ogniowo, co potwierdzają otwory technologiczne.",
+  "imageAlt": "Brama dwuskrzydłowa z furtką",
+  "category": "Bramy",
+  "images": [
+    "/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.12.jpeg",
+    "/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.13 (1).jpeg",
+    "/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.13 (2).jpeg",
+    "/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.13 (3).jpeg",
+    "/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.13 (4).jpeg",
+    "/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.13.jpeg"
+  ]
+},
+{
+  "id": 41,
+  "title": "Montaż balustrad zachowanych bez rdzy, ocynkowanych ogniowo, i lakierowanych proszkowo, barierki przeżyły demontaż oraz ponowny montaż który odbył się poprzez wiercenie otworów w granicie o grubości 2cm, łącznie 38 otworów + kotwa chemiczna,  oraz regulacja balustrad na nakrętkach które tworzą dylatacje pomiędzy granitem a blachą montażową słupków balustrady.",
+  "imageAlt": "Montaż balustrad zachowanych",
+  "category": "Balustrady",
+  "images": [
+    "/portfolio/realizacja_41/WhatsApp Image 2026-12-20 at 12.11.08.jpeg",
+    "/portfolio/realizacja_41/WhatsApp Image 2026-12-20 at 12.11.09.jpeg"
+  ]
+},
+{
+  "id": 42,
+  "title": "Balkon francuski z barierką schodową, ocynkowane oraz malowane w kolorze czarny mat, montaż balkonu odbył się poprzez wprowadzenie 4szt dystansów stalowych na grubość elewacji 15cm, dokręcenie szpilek m10 kl.8.8 dociągnęło balkon do dystansów i stał się jednolitą konstrukcja zespoloną z domem.",
+  "imageAlt": "Balkon francuski z barierką schodową",
+  "category": "Balustrady",
+  "images": [
+    "/portfolio/realizacja_42/WhatsApp Image 2026-12-20 at 12.16.16.jpeg",
+    "/portfolio/realizacja_42/WhatsApp Image 2026-12-20 at 12.16.17 (1).jpeg",
+    "/portfolio/realizacja_42/WhatsApp Image 2026-12-20 at 12.16.17.jpeg"
+  ]
+},
+  {
     "id": 35,
     "title": "Montaż barierki schodowej do policzka schodów z uwzględnieniem miejsca na regulację pionu, kolor czarny mat w połączeniu z wykończoną poręczą z litego dębu.",
     "imageAlt": "Czarna balustrada schodowa z dębową poręczą",
