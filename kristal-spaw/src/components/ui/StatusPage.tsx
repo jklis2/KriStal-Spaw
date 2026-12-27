@@ -11,7 +11,7 @@ interface StatusPageProps {
 export default function StatusPage({ code, label, title, children }: StatusPageProps) {
   return (
     <section className="shell grid min-h-[calc(100svh-var(--header-h))] items-center gap-x-8 gap-y-10 py-16 lg:grid-cols-12">
-      <h1 className="status-code font-display text-[clamp(11rem,26vw,27rem)] font-black leading-[0.8] lg:col-span-6">
+      <h1 className="status-code font-display text-[clamp(11rem,26vw,27rem)] font-bold leading-[0.8] lg:col-span-6">
         {code}
       </h1>
       <div className="lg:col-span-6">

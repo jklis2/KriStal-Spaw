@@ -9,6 +9,9 @@ import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import CookieBanner from "@/components/ui/CookieBanner";
 import Clarity from "@/components/Clarity";
 import Analytics from "@/components/Analytics";
+import RevealFallback from "@/components/RevealFallback";
+import JsonLd from "@/components/JsonLd";
+import { siteGraph } from "@/lib/seo";
 
 // Google Fonts replaced this family with one that has different metrics, and
 // Next.js no longer lists it. These are the original files (SIL OFL 1.1).
@@ -63,12 +66,15 @@ export default function RootLayout({
       lang="pl"
       data-theme={DEFAULT_THEME}
       className={`${display.variable} ${displayExt.variable} ${text.variable}`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
+        <JsonLd graph={siteGraph} />
+        <RevealFallback />
         <Clarity />
         <Analytics />
         <a

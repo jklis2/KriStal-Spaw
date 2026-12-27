@@ -50,7 +50,7 @@ export default function ContactMap() {
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="absolute inset-0 dark:[filter:invert(0.9)_hue-rotate(180deg)_saturate(0.6)]"
+          className="absolute inset-0 [filter:grayscale(0.85)_contrast(0.95)] dark:[filter:invert(0.88)_hue-rotate(180deg)_grayscale(0.7)]"
         />
       )}
     </div>

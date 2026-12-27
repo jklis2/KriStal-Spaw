@@ -2,15 +2,13 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import OfferContent from "@/components/ui/OfferContent";
 import { offers } from "@/consts/offerItems";
-import { businessId, pageMetadata, webPage } from "@/lib/seo";
+import { businessId, catalogId, pageMetadata, serviceArea, webPage } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
 export const metadata = pageMetadata("/oferta");
 
-const catalogId = siteUrl("/oferta#catalog");
-
 const graph = [
-  { ...webPage("/oferta", "CollectionPage"), mainEntity: { "@id": catalogId } },
+  webPage("/oferta", "CollectionPage", { mainEntity: { "@id": catalogId } }),
   {
     "@type": "OfferCatalog",
     "@id": catalogId,
@@ -24,6 +22,8 @@ const graph = [
         "@id": siteUrl(`/oferta#${offer.id}`),
         url: siteUrl(`/oferta#${offer.id}`),
         name: offer.title,
+        serviceType: offer.title,
+        areaServed: serviceArea,
         description: offer.description,
         image: siteUrl(offer.image),
         provider: { "@id": businessId },

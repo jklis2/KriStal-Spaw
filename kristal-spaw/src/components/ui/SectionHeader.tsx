@@ -2,23 +2,20 @@ import type { ReactNode } from "react";
 import { bindShortWords } from "@/lib/typography";
 
 interface SectionHeaderProps {
-  id?: string;
   title: string;
-  subtitle?: string;
-  children?: ReactNode;
+  subtitle: string;
+  children: ReactNode;
 }
 
-/** Heading on top; below it the short label sits beside the paragraph it introduces. */
-export default function SectionHeader({ id, title, subtitle, children }: SectionHeaderProps) {
+/** A large heading, with its introduction hung on the right-hand columns. */
+export default function SectionHeader({ title, subtitle, children }: SectionHeaderProps) {
   return (
-    <header>
-      <h2 id={id} className="max-w-[16ch] text-d1">{bindShortWords(title)}</h2>
-      {children && (
-        <div className="mt-8 grid gap-x-10 gap-y-3 md:mt-10 md:grid-cols-12">
-          {subtitle && <p className="md:col-span-3"><span className="label">{subtitle}</span></p>}
-          <div className="max-w-[60ch] text-lead text-muted md:col-span-9">{children}</div>
-        </div>
-      )}
+    <header className="grid gap-x-8 gap-y-8 lg:grid-cols-12 lg:items-end">
+      <h2 className="slide-in text-d1 lg:col-span-7">{bindShortWords(title)}</h2>
+      <div className="slide-in lg:col-span-5 xl:col-span-4 xl:col-start-9">
+        <p className="label">{subtitle}</p>
+        <div className="mt-2 max-w-[54ch] text-lead">{children}</div>
+      </div>
     </header>
   );
 }

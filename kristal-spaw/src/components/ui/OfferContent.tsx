@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ButtonLink from "@/components/ui/ButtonLink";
 import OfferCard from "@/components/ui/OfferCard";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -41,16 +42,20 @@ export default function OfferContent({ offers }: OfferContentProps) {
             </p>
           </SectionHeader>
 
-          <nav aria-label="Zakres naszych usług" className="mt-14 border-t border-line lg:mt-20">
-            <ul className="sm:grid sm:grid-cols-2 sm:gap-x-8">
-              {offers.map(({ id, title }) => (
-                <li key={id} className="border-b border-line">
+          <nav aria-label="Zakres naszych usług" className="mt-16 lg:mt-28">
+            {/* Pointing at an entry brings up its photograph; the sizes match the cards below, so files are shared. */}
+            <ul className="peek-list relative">
+              {offers.map(({ id, title, image }) => (
+                <li key={id} className="border-t border-line last:border-b lg:mr-[calc(38%+2rem)]">
                   <a
                     href={`#${id}`}
-                    className="block bg-[linear-gradient(rgb(var(--brass)),rgb(var(--brass)))] bg-[length:0%_100%] bg-no-repeat py-3 font-display text-d3 font-bold transition-[background-size,color,padding] duration-300 ease-gate hover:bg-[length:100%_100%] hover:pl-4 hover:text-brass-ink lg:py-4"
+                    className="slide-in block py-3.5 font-display text-[clamp(1.875rem,3.1vw,3.5rem)] font-semibold leading-none transition-[color,transform] duration-500 ease-soft hover:translate-x-3 hover:text-brass lg:py-[1.05rem]"
                   >
                     {title}
                   </a>
+                  <span className="peek" aria-hidden="true">
+                    <Image src={image} alt="" fill sizes={(placements[id] ?? fallback).sizes} quality={75} className="photo" />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -64,16 +69,15 @@ export default function OfferContent({ offers }: OfferContentProps) {
         </div>
       </section>
 
-      {/* Runs underneath the slats that lead into the footer. */}
-      <section className="-mb-[var(--edge-h)] bg-brass pb-[var(--edge-h)] text-brass-ink">
-        <div className="shell grid items-end gap-x-8 gap-y-8 py-20 lg:grid-cols-12 lg:py-28">
-          <h2 className="text-[clamp(3.75rem,14vw,15rem)] leading-[0.9] lg:col-span-8">Zrealizujemy Twój Projekt</h2>
-          <div className="lg:col-span-4">
+      <section className="border-t border-line">
+        <div className="shell grid items-end gap-x-8 gap-y-8 py-section lg:grid-cols-12">
+          <h2 className="slide-in text-d1 lg:col-span-7">Zrealizujemy Twój Projekt</h2>
+          <div className="slide-in lg:col-span-4 lg:col-start-9">
             <p className="max-w-[40ch] text-lead">
               Skontaktuj się z nami, aby omówić szczegóły Twojego zamówienia.
               Oferujemy bezpłatną wycenę i konsultację.
             </p>
-            <ButtonLink href="/kontakt" variant="onBrass" className="mt-7">Skontaktuj się z nami</ButtonLink>
+            <ButtonLink href="/kontakt" className="mt-8">Skontaktuj się z nami</ButtonLink>
           </div>
         </div>
       </section>

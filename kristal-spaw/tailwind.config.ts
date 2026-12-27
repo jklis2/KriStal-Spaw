@@ -5,6 +5,7 @@ const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
   darkMode: ["selector", '[data-theme="dark"]'],
+  safelist: ["btn-primary", "btn-secondary"],
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
@@ -14,7 +15,7 @@ export default {
         ink: token("ink"),
         muted: token("muted"),
         line: token("line"),
-        brass: { DEFAULT: token("brass"), ink: token("brass-ink") },
+        brass: { DEFAULT: token("brass"), on: token("on-brass") },
         danger: token("danger"),
         success: token("success"),
       },
@@ -29,16 +30,17 @@ export default {
         ],
       },
       fontSize: {
-        mega: ["clamp(5.5rem, min(14vw, 22svh), 15rem)", { lineHeight: "0.86", letterSpacing: "-0.012em" }],
-        d1: ["clamp(3.25rem, 7.4vw, 7.5rem)", { lineHeight: "0.92", letterSpacing: "-0.008em" }],
-        d2: ["clamp(2.5rem, 4.6vw, 4.5rem)", { lineHeight: "0.98", letterSpacing: "-0.004em" }],
-        d3: ["clamp(1.875rem, 2.4vw, 2.5rem)", { lineHeight: "1.05" }],
-        d4: ["1.5rem", { lineHeight: "1.15" }],
-        lead: ["clamp(1.1875rem, 1.45vw, 1.5rem)", { lineHeight: "1.5" }],
+        d0: ["clamp(4rem, 11vw, 13rem)", { lineHeight: "0.88", letterSpacing: "-0.012em" }],
+        d1: ["clamp(3.25rem, 8vw, 9.5rem)", { lineHeight: "0.9", letterSpacing: "-0.01em" }],
+        d2: ["clamp(2.625rem, 4.6vw, 5.25rem)", { lineHeight: "0.95", letterSpacing: "-0.006em" }],
+        d3: ["clamp(1.375rem, 1.75vw, 1.875rem)", { lineHeight: "1.2" }],
+        d4: ["1.1875rem", { lineHeight: "1.3" }],
+        lead: ["clamp(1.125rem, 1.35vw, 1.4375rem)", { lineHeight: "1.5" }],
+        statement: ["clamp(1.375rem, 2.15vw, 2.375rem)", { lineHeight: "1.36", letterSpacing: "-0.012em" }],
       },
-      borderRadius: { profile: "3px" },
-      transitionTimingFunction: { gate: "cubic-bezier(0.7, 0, 0.15, 1)" },
-      spacing: { section: "clamp(5.5rem, 10vw, 10.5rem)" },
+      borderRadius: { profile: "2px" },
+      transitionTimingFunction: { gate: "cubic-bezier(0.7, 0, 0.15, 1)", soft: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+      spacing: { section: "clamp(6rem, 11vw, 13rem)" },
     },
   },
   plugins: [],

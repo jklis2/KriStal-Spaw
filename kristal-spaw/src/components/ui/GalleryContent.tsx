@@ -23,8 +23,8 @@ export default function GalleryContent({ projects, categories }: GalleryContentP
   return (
     <section id="realizacje" className="pb-section pt-20 lg:pt-28" aria-labelledby="gallery-heading">
       <div className="shell grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
-        <h2 id="gallery-heading" className="text-d2 lg:col-span-6">Zdjęcia realizacji według kategorii</h2>
-        <div className="lg:col-span-5 lg:col-start-8">
+        <h2 id="gallery-heading" className="slide-in text-d2 lg:col-span-6">Zdjęcia realizacji według kategorii</h2>
+        <div className="slide-in lg:col-span-5 lg:col-start-8">
           <p className="label">NASZE REALIZACJE</p>
           <p className="mt-1 max-w-[44ch] text-muted">
             Filtruj według kategorii, aby zobaczyć projekty, które Cię interesują
@@ -48,12 +48,12 @@ export default function GalleryContent({ projects, categories }: GalleryContentP
                   onClick={() => setSelectedCategory(category)}
                   aria-pressed={isSelected}
                   aria-label={`Pokaż realizacje z kategorii: ${category}`}
-                  className={`relative flex h-14 shrink-0 items-center gap-2 px-3.5 font-display text-2xl font-bold transition-colors ${isSelected ? "text-ink" : "text-muted hover:text-ink"}`}
+                  className={`relative flex h-14 shrink-0 items-center gap-2 px-3.5 text-[1.0625rem] transition-colors ${isSelected ? "text-ink" : "text-muted hover:text-ink"}`}
                 >
                   {category}
-                  <span className="font-sans text-sm font-medium tabular-nums">{inCategory(category).length}</span>
+                  <span className="text-sm tabular-nums opacity-70">{inCategory(category).length}</span>
                   <span
-                    className={`absolute inset-x-3.5 bottom-0 h-1.5 origin-left bg-brass transition-transform duration-300 ease-gate ${isSelected ? "" : "scale-x-0"}`}
+                    className={`absolute inset-x-3.5 bottom-0 h-0.5 origin-left bg-brass transition-transform duration-300 ease-gate ${isSelected ? "" : "scale-x-0"}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -72,7 +72,7 @@ export default function GalleryContent({ projects, categories }: GalleryContentP
           <ul
             key={selectedCategory}
             aria-label={`Lista realizacji dla kategorii: ${selectedCategory}`}
-            className="flex animate-[fade-in_0.35s_ease-out] flex-wrap gap-x-3 gap-y-7 [--row:10rem] after:[content:''] after:[flex-grow:100000] md:gap-x-4 md:gap-y-9 md:[--row:15rem] xl:[--row:19rem]"
+            className="flex animate-[fade-in_0.35s_ease-out] flex-wrap gap-x-3 gap-y-7 [--row:10rem] after:[content:''] after:[flex-grow:100000] md:gap-x-4 md:gap-y-10 md:[--row:15rem] xl:[--row:20rem]"
           >
             {visibleProjects.map((project) => (
               <GalleryCard key={project.id} project={project} onOpen={setOpenId} />

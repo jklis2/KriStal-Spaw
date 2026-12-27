@@ -5,7 +5,7 @@ const { telephone, phoneHref, email, address, hours } = business;
 export default function ContactInfo() {
   return (
     <section aria-labelledby="contact-info-heading">
-      <h2 id="contact-info-heading" className="text-d3">Informacje Kontaktowe</h2>
+      <h3 id="contact-info-heading" className="title text-d3">Informacje Kontaktowe</h3>
       <p className="mt-3 text-muted">Skontaktuj się z nami, aby omówić swój projekt.</p>
 
       <address className="mt-8 not-italic">
@@ -16,7 +16,7 @@ export default function ContactInfo() {
               <a
                 href={phoneHref}
                 aria-label={`Zadzwoń pod numer ${telephone}`}
-                className="whitespace-nowrap font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-extrabold leading-tight decoration-brass decoration-4 underline-offset-8 hover:underline"
+                className="whitespace-nowrap font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-semibold leading-tight decoration-brass decoration-2 underline-offset-8 hover:underline"
               >
                 {telephone}
               </a>
@@ -49,7 +49,7 @@ export default function ContactInfo() {
       </address>
 
       <div className="border-t border-line pt-8">
-        <h3 className="text-d4">Umów się na konsultację</h3>
+        <h4 className="text-d4 font-medium">Umów się na konsultację</h4>
         <p className="mb-6 mt-2 max-w-[48ch] text-muted">
           Chętnie pomożemy w realizacji Twojego projektu. Zadzwoń lub napisz do
           nas, aby umówić się na bezpłatną konsultację.

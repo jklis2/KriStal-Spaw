@@ -19,7 +19,7 @@ function validateClientSide(data: typeof INITIAL_FORM_DATA): string | null {
 function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block font-semibold">{label}</label>
+      <label htmlFor={id} className="block text-sm text-muted">{label}</label>
       {children}
     </div>
   );
@@ -135,7 +135,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative space-y-6"
+      className="relative space-y-9"
       aria-label="Formularz kontaktowy"
       aria-busy={isLoading}
       aria-describedby={statusMessage ? "contact-form-status" : undefined}
@@ -175,7 +175,7 @@ export default function ContactForm() {
         />
       </Field>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
         <Field id="email" label="Email">
           <input
             type="email"

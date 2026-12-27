@@ -29,7 +29,7 @@ export default function GalleryCard({ project, onOpen }: GalleryCardProps) {
       className="min-w-0 max-w-full [flex-basis:calc(var(--ratio)*var(--row))]"
       style={{ "--ratio": ratio, flexGrow: ratio * 100 } as React.CSSProperties}
     >
-      <article aria-label={imageAlt} itemScope itemType="https://schema.org/ImageObject">
+      <article aria-label={imageAlt}>
         <button
           type="button"
           onClick={() => onOpen(id)}
@@ -37,7 +37,7 @@ export default function GalleryCard({ project, onOpen }: GalleryCardProps) {
           aria-label={`Powiększ zdjęcie: ${imageAlt}, ${countLabel}`}
         >
           <figure>
-            <div className="relative overflow-hidden bg-surface" style={{ aspectRatio: ratio }}>
+            <div className="unveil relative overflow-hidden bg-surface" style={{ aspectRatio: ratio }}>
               <Image
                 src={images[0]}
                 alt={imageAlt}
@@ -46,19 +46,14 @@ export default function GalleryCard({ project, onOpen }: GalleryCardProps) {
                 decoding="async"
                 sizes={`(min-width: 768px) ${Math.round(ratio * 27 * sourceScale)}vw, ${Math.round(Math.min(100, ratio * 70) * sourceScale)}vw`}
                 quality={70}
-                className="object-cover transition-transform duration-700 ease-gate group-hover:scale-[1.04]"
-                itemProp="contentUrl"
-              />
-              <span
-                className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-brass transition-transform duration-500 ease-gate group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                aria-hidden="true"
+                className="photo photo-zoom"
               />
             </div>
-            <div className="mt-2.5 text-sm leading-snug md:text-[0.9375rem]" aria-hidden="true">
-              <p className="font-semibold">{imageAlt}</p>
+            <div className="mt-3 text-sm leading-snug md:text-[0.9375rem]" aria-hidden="true">
+              <p className="font-medium">{imageAlt}</p>
               <p className="mt-0.5 text-[0.8125rem] text-muted md:text-sm">{category}, {countLabel}</p>
             </div>
-            <figcaption className="sr-only" itemProp="caption">{title}</figcaption>
+            <figcaption className="sr-only">{title}</figcaption>
           </figure>
         </button>
       </article>

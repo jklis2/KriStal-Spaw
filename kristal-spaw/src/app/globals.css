@@ -13,51 +13,54 @@
 }
 
 /*
- * Design tokens.
- * Light = hot-dip galvanised steel. Dark = anthracite powder coat (RAL 7016 family).
- * Brass comes from the company logo. Values are RGB channels for Tailwind alpha support.
+ * Design tokens, as RGB channels for Tailwind alpha support.
+ * The palette comes from the company logo: graphite, polished steel and antique gold.
+ * Brass is an accent for active, hovered and focused things only; it never fills an area at rest.
  */
 @layer base {
   :root {
     color-scheme: light;
-    --bg: 226 230 231;
-    --surface: 240 243 243;
-    --ink: 27 33 36;
-    --muted: 72 83 88;
-    --line: 184 192 195;
-    --brass: 236 203 58;
-    --brass-ink: 27 33 36;
+    --bg: 240 240 237;
+    --surface: 229 229 225;
+    --ink: 27 29 30;
+    --muted: 86 89 89;
+    --line: 205 205 200;
+    --brass: 130 98 30;
+    --on-brass: 255 255 255;
     --danger: 163 32 24;
     --success: 22 101 62;
 
-    --deep-bg: 46 54 58;
-    --deep-surface: 58 67 72;
-    --deep-ink: 236 240 240;
-    --deep-muted: 181 191 195;
-    --deep-line: 88 99 105;
+    --deep-bg: 22 24 25;
+    --deep-surface: 35 38 39;
+    --deep-ink: 238 237 233;
+    --deep-muted: 164 167 166;
+    --deep-line: 56 60 61;
+    --deep-brass: 203 170 102;
+    --deep-on-brass: 22 24 25;
 
-    --header-h: 4.5rem;
+    --header-h: 5rem;
     --slat-gap: 0.625rem;
-    --edge-h: 6.5rem;
+    --edge-h: 6rem;
+    --gutter: clamp(1.25rem, 4.6vw, 5rem);
     --ease-gate: cubic-bezier(0.7, 0, 0.15, 1);
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg: 30 37 41;
-    --surface: 41 50 55;
-    --ink: 232 236 236;
-    --muted: 163 175 180;
-    --line: 66 78 84;
-    --brass: 240 210 78;
+    --bg: 27 29 30;
+    --surface: 39 42 43;
+    --ink: 236 235 231;
+    --muted: 168 171 170;
+    --line: 62 66 67;
+    --brass: 203 170 102;
+    --on-brass: 22 24 25;
     --danger: 255 158 146;
     --success: 134 217 170;
 
-    --deep-bg: 15 19 21;
-    --deep-surface: 27 33 36;
-    --deep-ink: 232 236 236;
-    --deep-muted: 157 169 174;
-    --deep-line: 52 62 67;
+    --deep-bg: 15 16 17;
+    --deep-surface: 28 30 31;
+    --deep-line: 48 52 53;
   }
 
   html {
@@ -69,20 +72,25 @@
     @apply bg-bg font-sans text-[1.0625rem] leading-[1.65] text-ink antialiased;
   }
 
-  h1, h2, h3 {
-    @apply font-display font-extrabold;
+  /* The condensed face speaks only in main headings; everything below them is set in the text face. */
+  h1, h2 {
+    @apply font-display font-semibold;
+    text-wrap: balance;
+  }
+  h3 {
+    @apply font-medium tracking-[-0.015em];
     text-wrap: balance;
   }
 
   p { text-wrap: pretty; }
 
   :focus-visible {
-    outline: 3px solid rgb(var(--ink));
+    outline: 2px solid rgb(var(--ink));
     outline-offset: 3px;
-    box-shadow: 0 0 0 3px rgb(var(--brass));
+    box-shadow: 0 0 0 3px rgb(var(--bg));
   }
 
-  ::selection { background: rgb(var(--brass)); color: rgb(var(--brass-ink)); }
+  ::selection { background: rgb(var(--brass)); color: rgb(var(--on-brass)); }
 }
 
 @layer components {
@@ -93,132 +101,125 @@
     --ink: var(--deep-ink);
     --muted: var(--deep-muted);
     --line: var(--deep-line);
+    --brass: var(--deep-brass);
+    --on-brass: var(--deep-on-brass);
     --danger: 255 158 146;
     --success: 134 217 170;
     @apply bg-bg text-ink;
   }
 
   .shell {
-    @apply mx-auto w-full max-w-[100rem];
-    padding-inline: clamp(1.25rem, 4.4vw, 4.5rem);
+    @apply mx-auto w-full max-w-[112rem];
+    padding-inline: var(--gutter);
   }
 
-  /* Labels are written in capitals in the content; they are set quietly, in sentence case. */
-  .label { @apply inline-block font-semibold lowercase first-letter:uppercase; }
+  /* Small heading in the text face, for h2 elements that name a group rather than a chapter. */
+  .title { @apply font-sans font-medium tracking-[-0.015em]; }
 
-  /* Buttons: a brass bar slides across, the way a bolt does. */
+  /* Labels are written in capitals in the content; they are set quietly, in sentence case. */
+  .label { @apply inline-block text-sm font-medium text-brass lowercase first-letter:uppercase; }
+
+  /* Phone photographs differ in white balance; a slight common grade makes them one series. */
+  .photo { @apply object-cover; filter: saturate(0.84) contrast(1.03); }
+  .photo-zoom { transition: transform 1.1s var(--ease-out); }
+  @media (hover: hover) {
+    .group:hover .photo-zoom { transform: scale(1.03); }
+  }
+
+  /* Buttons are cut from graphite; brass slides across like a bolt when they are used. */
   .btn {
-    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-profile px-7 py-3 text-base font-semibold leading-tight;
-    background-repeat: no-repeat;
-    background-position: left;
-    background-size: 0% 100%;
-    transition: background-size 0.45s var(--ease-gate), color 0.3s, border-color 0.3s;
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-profile border px-7 py-3 text-base font-medium leading-tight sm:whitespace-nowrap;
+    background: linear-gradient(rgb(var(--brass)), rgb(var(--brass))) left / 0% 100% no-repeat;
+    transition: background-size 0.5s var(--ease-gate), color 0.3s 0.05s, border-color 0.3s;
   }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { @apply cursor-not-allowed opacity-60; }
-
-  .btn-primary {
-    @apply bg-brass text-brass-ink;
-    background-image: linear-gradient(rgb(var(--ink)), rgb(var(--ink)));
-  }
-  .btn-secondary {
-    @apply border border-ink/50 text-ink;
-    background-image: linear-gradient(rgb(var(--ink)), rgb(var(--ink)));
-  }
-  /* Brass is the same in both themes, so this one keeps fixed colours. */
-  .btn-on-brass {
-    background-color: rgb(var(--brass-ink));
-    background-image: linear-gradient(#fff, #fff);
-    color: #fff;
-  }
+  .btn-primary { @apply border-ink bg-ink text-bg; }
+  .btn-secondary { @apply border-ink/40 text-ink; }
   @media (hover: hover) {
-    .btn:not(:disabled):hover { @apply border-ink text-bg; background-size: 100% 100%; }
-    .btn-on-brass:not(:disabled):hover { color: rgb(var(--brass-ink)); }
+    .btn:not(:disabled):hover { @apply border-brass; background-size: 100% 100%; color: rgb(var(--on-brass)); }
   }
 
+  /* A hairline at rest; the brass line is drawn over it on hover. */
   .link {
-    @apply font-semibold text-ink;
-    background: linear-gradient(rgb(var(--brass)), rgb(var(--brass))) left 100% / 100% 3px no-repeat;
+    @apply font-medium text-ink;
+    background:
+      linear-gradient(rgb(var(--brass)), rgb(var(--brass))) left 100% / 0% 2px no-repeat,
+      linear-gradient(rgb(var(--ink) / 0.35), rgb(var(--ink) / 0.35)) left 100% / 100% 1px no-repeat;
     padding-bottom: 0.3em;
-    transition: background-size 0.35s var(--ease-gate), color 0.2s;
+    transition: background-size 0.45s var(--ease-gate);
   }
-  .link:hover { background-size: 100% 0.6em; }
+  .link:hover, .group:hover .link { background-size: 100% 2px, 100% 1px; }
 
+  /* Fields are open lines, like a drawing sheet. */
   .field {
-    @apply block w-full rounded-profile border border-muted/60 bg-surface px-4 py-3.5 text-base text-ink transition-colors placeholder:text-muted/80 hover:border-ink;
+    @apply block w-full rounded-none border-0 border-b border-ink/55 bg-transparent px-0 pb-3 pt-1.5 text-lg text-ink transition-[border-color,box-shadow] placeholder:text-muted/75 hover:border-ink;
   }
-  .field:focus-visible { @apply border-ink; outline-offset: 0; }
-  .field[aria-invalid="true"] { @apply border-danger; }
+  .field:focus-visible { outline: 0; @apply border-brass; box-shadow: 0 1px 0 0 rgb(var(--brass)); }
+  .field[aria-invalid="true"] { @apply border-danger; box-shadow: 0 1px 0 0 rgb(var(--danger)); }
   .field:disabled { @apply opacity-60; }
 
-  /* ---------- Gate: the page's slats laid over a photograph ---------- */
+  /* ---------- Home hero: the page's own slats, laid over a photograph ---------- */
   .gate-hero {
     @apply relative isolate flex flex-col overflow-hidden;
     background: rgb(var(--deep-bg));
-    --opening: 42svh;
+    --opening: 40svh;
   }
-  .gate-hero[data-size="page"] { --opening: 30svh; }
-  .gate-photo { @apply absolute inset-x-0 top-0 -z-10; height: calc(var(--opening) + 13rem); }
+  .gate-photo { @apply absolute inset-x-0 top-0 -z-10; height: calc(var(--opening) + 14rem); }
   .gate-opening { @apply relative shrink-0 overflow-hidden; height: var(--opening); }
   .gate-leaf { @apply absolute inset-0 flex flex-col; gap: var(--slat-gap); padding-bottom: var(--slat-gap); transform: translateX(-101%); }
   .gate { @apply relative -mb-px flex flex-1 flex-col; gap: var(--slat-gap); }
   .gate-post { @apply hidden; }
+  .gate-title { @apply grid; gap: var(--slat-gap); font-size: min(31vw, 9.5rem); line-height: 0.86; letter-spacing: -0.012em; }
   .slat { @apply relative bg-bg; }
-  .slat-body { padding-inline: clamp(1.25rem, 4.4vw, 4.5rem); }
+  .slat-body { padding-inline: var(--gutter); }
   .slat-fill { @apply hidden; }
-
-  [data-theme="dark"] .slat { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
+  [data-theme="dark"] .slat { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06); }
 
   @media (min-width: 64rem) {
-    .gate-hero { height: calc(100svh - var(--header-h)); min-height: 41rem; max-height: 68rem; --leaf: 57%; }
-    .gate-hero[data-size="page"] { height: 54svh; min-height: 27rem; max-height: 38rem; }
+    .gate-hero { height: calc(100svh - var(--header-h)); min-height: 41rem; max-height: 72rem; }
     .gate-photo { height: auto; bottom: 0; left: 30%; mask-image: linear-gradient(90deg, transparent, #000 38%); }
     .gate-opening { @apply hidden; }
-    .gate { @apply mb-0 flex-none; height: 100%; width: var(--leaf); }
+    .gate { @apply mb-0 flex-none; height: 100%; width: 57%; }
+    .gate-title { font-size: clamp(8rem, min(15.5vw, 22.5svh), 19rem); }
     /* Slats continue past the left edge so the closed gate still covers the screen. */
     .slat::before { content: ""; @apply absolute inset-y-0 bg-bg; right: calc(100% - 1px); width: 100vw; }
     .slat-fill { @apply block min-h-0 flex-1; }
-    .slat-body { padding-left: calc(max(0px, (100vw - 100rem) / 2) + clamp(1.25rem, 4.4vw, 4.5rem)); padding-right: 2.5rem; }
-    .gate-post { @apply absolute inset-y-0 left-full block w-7 bg-ink; }
-    [data-theme="dark"] .gate-post { background: rgb(var(--surface)); }
+    .slat-body { padding-left: calc(max(0px, (100vw - 112rem) / 2) + var(--gutter)); padding-right: 2.5rem; }
+    .gate-post { @apply absolute inset-y-0 left-full block w-7; background: linear-gradient(90deg, #30363a, #454c51 30%, #2a2f32); }
     /* Pull handle ("antaba") */
     .gate-post::after {
       content: ""; @apply absolute left-1/2 top-1/2 h-40 w-2.5 rounded-full;
       transform: translate(-50%, -50%);
-      background: linear-gradient(90deg, #8d989c, #f5f7f7 45%, #7c878b);
+      background: linear-gradient(90deg, #8b8f90, #f3f3f0 45%, #7b7f80);
       box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
     }
   }
-
   /* Short laptop screens: thinner slats keep the buttons above the fold. */
   @media (min-width: 64rem) and (max-height: 47rem) {
-    .gate-hero[data-size="home"] { min-height: 36rem; }
-    .gate-hero[data-size="home"] .slat-body { padding-block: 0.7rem; }
+    .gate-hero { min-height: 35rem; }
+    .gate-hero .slat-body { padding-block: 0.7rem; }
   }
 
-  /* Slats thickening into the next section. */
-  .slat-edge {
-    @apply pointer-events-none -mb-px block w-full;
-    height: var(--edge-h);
-    background: linear-gradient(
-      to bottom,
-      transparent 14%, rgb(var(--deep-bg)) 14% 17%,
-      transparent 17% 32%, rgb(var(--deep-bg)) 32% 39%,
-      transparent 39% 52%, rgb(var(--deep-bg)) 52% 64%,
-      transparent 64% 74%, rgb(var(--deep-bg)) 74% 92%,
-      transparent 92% 97%, rgb(var(--deep-bg)) 97%
-    );
+  /* ---------- Way into a deep-toned section ---------- */
+  .slat-edge { @apply pointer-events-none -mb-px flex flex-col overflow-hidden; height: var(--edge-h); }
+  .slat-edge > i { @apply -mb-px block flex-1 origin-bottom; background: rgb(var(--deep-bg)); }
+
+  /* The closing line is set from edge to edge. */
+  .footer-title { container-type: inline-size; }
+  .footer-title > h2 { font-size: 26cqw; line-height: 0.86; letter-spacing: -0.012em; }
+  @media (min-width: 40rem) {
+    .footer-title > h2 { font-size: 14.75cqw; white-space: nowrap; }
   }
+
+  /* ---------- Offer index: the list calls up its photograph ---------- */
+  .peek { @apply absolute inset-y-0 right-0 hidden w-[38%] overflow-hidden lg:block; opacity: 0; transition: opacity 0.45s; }
+  .peek-list > li:last-child .peek { opacity: 1; }
+  .peek-list:has(a:is(:hover, :focus-visible)) .peek { opacity: 0; }
+  .peek-list > li:has(a:is(:hover, :focus-visible)) .peek { opacity: 1; }
 
   /* ---------- Dialogs ---------- */
   dialog.sheet { @apply fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-ink; }
-
-  .menu {
-    background: rgb(var(--deep-bg));
-    animation: fade-in 0.3s ease-out;
-    transition: background-color 0.3s 0.25s;
-  }
-  .menu[data-closing] { background: transparent; }
 
   .menu-slat {
     @apply bg-bg;
@@ -227,6 +228,7 @@
     transition-delay: calc(var(--i) * 32ms);
     animation: gate-in 0.42s var(--ease-gate) calc(var(--i) * 32ms) backwards;
   }
+  .menu-slat + .menu-slat { @apply border-t border-line; }
   [data-closing] .menu-slat { transform: translateX(-101%); }
 
   .viewer { animation: fade-in 0.28s ease-out; transition: opacity 0.22s; }
@@ -238,7 +240,7 @@
   }
   [data-dragging] .viewer-slide { transition: none; }
   .viewer-btn {
-    @apply inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-profile px-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg disabled:pointer-events-none disabled:opacity-35;
+    @apply inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-profile px-3 text-sm font-medium text-ink transition-colors hover:bg-ink hover:text-bg disabled:pointer-events-none disabled:opacity-35;
   }
 
   /* Lettering cut from horizontal slats (404 and error pages). */
@@ -256,7 +258,7 @@
 
   /* ---------- Legal text ---------- */
   .legal section { @apply grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-12; }
-  .legal section > h2 { @apply text-d3 lg:col-span-4; }
+  .legal section > h2 { @apply font-sans text-d3 font-medium tracking-[-0.015em] lg:col-span-4; }
   .legal section > div { @apply max-w-[68ch] space-y-4 lg:col-span-8; }
   .legal ul { @apply list-disc space-y-2 pl-5 marker:text-muted; }
 }
@@ -270,23 +272,38 @@
 @keyframes gate-in { from { transform: translateX(-101%); } }
 @keyframes gate-open { from { transform: translateX(calc(100vw - 100%)); } }
 @keyframes leaf-open { from { transform: translateX(0); } }
+@keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes slide-in { from { opacity: 0; translate: -2.5rem 0; } }
+@keyframes slat-close { from { transform: scaleY(0.06); } }
 @keyframes faq-open { from { height: 0; opacity: 0; } to { height: auto; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes theme-slide { from { clip-path: inset(0 100% 0 0); } }
-@keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
   /* The one orchestrated moment: the gate slides open on the home page. */
-  .gate-hero[data-size="home"] .gate-leaf { animation: leaf-open 1.3s var(--ease-gate) 0.35s backwards; }
+  .gate-leaf { animation: leaf-open 1.3s var(--ease-gate) 0.35s backwards; }
   @media (min-width: 64rem) {
-    .gate-hero[data-size="home"] .gate { animation: gate-open 1.5s var(--ease-gate) 0.35s backwards; }
+    .gate { animation: gate-open 1.5s var(--ease-gate) 0.35s backwards; }
   }
 
-  /* Photographs are uncovered sideways while scrolling into view, on the compositor. */
+  /*
+   * Everything else moves the way the gate does, sideways, and follows the scroll position:
+   * photographs are uncovered, headings and rows slide in. RevealFallback.tsx covers older browsers.
+   */
   @supports (animation-timeline: view()) {
-    .unveil { animation: unveil linear both; animation-timeline: view(); animation-range: entry 5% entry 65%; }
+    .unveil { animation: unveil linear backwards; animation-timeline: view(); animation-range: entry 5% entry 65%; }
+    .slide-in { animation: slide-in var(--ease-out) backwards; animation-timeline: view(); animation-range: entry 0% cover 15%; }
+    /* Only fades: a moving parent would stop card links from covering the whole card. */
+    .appear { animation: fade-in linear backwards; animation-timeline: view(); animation-range: entry 0% cover 15%; }
+    .slat-edge { view-timeline: --edge; }
+    .slat-edge > i { animation: slat-close linear backwards; animation-timeline: --edge; }
+    .slat-edge > i:nth-child(1) { animation-range: cover 22% cover 52%; }
+    .slat-edge > i:nth-child(2) { animation-range: cover 17% cover 46%; }
+    .slat-edge > i:nth-child(3) { animation-range: cover 12% cover 40%; }
+    .slat-edge > i:nth-child(4) { animation-range: cover 7% cover 34%; }
+    .slat-edge > i:nth-child(5) { animation-range: cover 2% cover 28%; }
   }
 
   ::view-transition-old(root) { animation: none; }

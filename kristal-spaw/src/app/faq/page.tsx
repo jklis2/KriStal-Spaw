@@ -6,14 +6,13 @@ import { pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata = pageMetadata("/faq");
 
-const faqPage = {
-  ...webPage("/faq", "FAQPage"),
+const faqPage = webPage("/faq", "FAQPage", {
   mainEntity: faqItems.map(({ question, answer }) => ({
     "@type": "Question",
     name: question,
     acceptedAnswer: { "@type": "Answer", text: answer },
   })),
-};
+});
 
 export default function FAQ() {
   return (

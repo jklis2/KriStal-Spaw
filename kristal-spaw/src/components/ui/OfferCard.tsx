@@ -17,7 +17,7 @@ export default function OfferCard({ offer, photo, sizes, className, wide = false
 
   return (
     <article id={id} className={`group relative ${className}`}>
-      <div className={`unveil relative overflow-hidden ${photo}`}>
+      <div className={`unveil relative overflow-hidden bg-surface ${photo}`}>
         <Image
           src={image}
           alt={imageAlt}
@@ -25,17 +25,17 @@ export default function OfferCard({ offer, photo, sizes, className, wide = false
           loading="lazy"
           sizes={sizes}
           quality={75}
-          className="object-cover transition-transform duration-700 ease-gate group-hover:scale-[1.03]"
+          className="photo photo-zoom"
         />
       </div>
       <div className={wide ? "mt-6 grid gap-x-8 gap-y-3 lg:grid-cols-12" : "mt-6"}>
-        <h3 className={wide ? "text-d2 lg:col-span-7" : "text-d2"}>{title}</h3>
+        <h3 className={`slide-in font-display text-d2 font-semibold tracking-normal ${wide ? "lg:col-span-7" : ""}`}>{title}</h3>
         <div className={wide ? "lg:col-span-5 lg:pt-1.5" : "mt-3"}>
-          <p className="max-w-[46ch] text-muted">{description}</p>
+          <p className="slide-in max-w-[46ch] text-muted">{description}</p>
           <Link
             href="/kontakt#kontakt"
             aria-label={`Zapytaj o wycenę: ${title}`}
-            className="link mt-5 inline-block after:absolute after:inset-0"
+            className="appear link mt-4 inline-block after:absolute after:inset-0"
           >
             Zapytaj o wycenę
           </Link>

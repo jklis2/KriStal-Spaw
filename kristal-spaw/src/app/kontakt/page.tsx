@@ -8,7 +8,7 @@ export const metadata = pageMetadata("/kontakt");
 export default function Contact() {
   return (
     <>
-      <JsonLd graph={[{ ...webPage("/kontakt", "ContactPage"), mainEntity: { "@id": businessId } }]} />
+      <JsonLd graph={[webPage("/kontakt", "ContactPage", { mainEntity: { "@id": businessId } })]} />
       <PageHero
         title="Kontakt"
         description="Skontaktuj się z KriStal-Spaw w Tresnej, aby omówić projekt i otrzymać bezpłatną wycenę."

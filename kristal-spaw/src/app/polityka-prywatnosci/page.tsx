@@ -5,7 +5,7 @@ export const metadata = pageMetadata("/polityka-prywatnosci");
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPage title="Polityka Prywatności" updated="Ostatnia aktualizacja: 22 maja 2025">
+    <LegalPage path="/polityka-prywatnosci" title="Polityka Prywatności" updated="Ostatnia aktualizacja: 22 maja 2025">
       <section>
         <h2>1. Wprowadzenie</h2>
         <div>

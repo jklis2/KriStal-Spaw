@@ -2,6 +2,8 @@ import Link from "next/link";
 import ButtonLink from "@/components/ui/ButtonLink";
 import StatusPage from "@/components/ui/StatusPage";
 
+export const metadata = { title: "Strona nie znaleziona | KriStal-Spaw" };
+
 const popularPages = [
   { label: "Strona główna", href: "/" },
   { label: "Oferta", href: "/oferta" },

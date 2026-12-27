@@ -22,7 +22,7 @@ export default function CookieBanner() {
   return (
     <section
       aria-labelledby="cookie-heading"
-      className="tone-deep fixed inset-x-3 bottom-3 z-50 max-h-[60svh] animate-[fade-in_0.4s_ease-out_1.2s_backwards] overflow-y-auto rounded-profile p-5 shadow-[0_12px_40px_rgb(0_0_0/0.35)] sm:left-auto sm:w-[27rem] sm:p-6"
+      className="tone-deep fixed inset-x-3 bottom-3 z-50 max-h-[60svh] animate-[fade-in_0.4s_ease-out_1.2s_backwards] overflow-y-auto rounded-profile p-5 border border-line shadow-[0_12px_40px_rgb(0_0_0/0.3)] sm:left-auto sm:w-[27rem] sm:p-6"
     >
       <h3 id="cookie-heading" className="text-d4">Ta strona używa plików cookies</h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">

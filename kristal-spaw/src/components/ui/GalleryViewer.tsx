@@ -146,7 +146,7 @@ export default function GalleryViewer({ items, startId, onClose }: GalleryViewer
     <dialog {...dialogProps} className="sheet viewer tone-deep !bg-bg" aria-labelledby="viewer-title">
       <div className="flex h-full flex-col">
         <div className="flex h-16 shrink-0 items-center gap-1 px-3 sm:px-5">
-          <p className="mr-auto pl-2 font-display text-2xl font-bold tabular-nums" aria-hidden="true">
+          <p className="mr-auto pl-2 font-display text-2xl font-semibold tabular-nums" aria-hidden="true">
             {index + 1} / {total}
           </p>
           <p className="sr-only" role="status">Zdjęcie {index + 1} z {total}: {project.imageAlt}</p>
@@ -285,7 +285,7 @@ export default function GalleryViewer({ items, startId, onClose }: GalleryViewer
         </div>
 
         <div className="shrink-0 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-6">
-          <h2 id="viewer-title" className="truncate px-2 font-sans text-base font-semibold">{project.imageAlt}</h2>
+          <h2 id="viewer-title" className="title truncate px-2 text-base">{project.imageAlt}</h2>
           <div className="mt-2 flex items-center gap-1 md:mt-0">
             <button type="button" onClick={showPrevious} aria-label="Poprzednie zdjęcie" className="viewer-btn h-14 shrink-0 text-2xl md:hidden">
               <PiCaretLeft aria-hidden="true" />
@@ -298,7 +298,7 @@ export default function GalleryViewer({ items, startId, onClose }: GalleryViewer
                     onClick={() => goTo(position + thumbIndex - index)}
                     aria-label={`Zdjęcie ${thumbIndex + 1}`}
                     aria-current={thumbIndex === index ? "true" : undefined}
-                    className={`relative block h-14 w-14 overflow-hidden border-b-4 transition-[opacity,border-color] duration-300 hover:opacity-100 ${thumbIndex === index ? "border-brass" : "border-transparent opacity-55"}`}
+                    className={`relative block h-14 w-14 overflow-hidden border-b-2 transition-[opacity,border-color] duration-300 hover:opacity-100 ${thumbIndex === index ? "border-brass" : "border-transparent opacity-55"}`}
                   >
                     <Image src={src} alt="" fill sizes="96px" quality={60} className="object-cover" />
                   </button>

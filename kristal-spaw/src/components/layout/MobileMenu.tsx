@@ -20,10 +20,10 @@ export default function MobileMenu({ pathname, onClose }: MobileMenuProps) {
   const { close, dialogProps } = useModalDialog(onClose, EXIT_MS);
 
   return (
-    <dialog {...dialogProps} className="sheet menu" aria-label="Menu główne">
-      <div className="flex h-full flex-col gap-1.5 overflow-y-auto">
+    <dialog {...dialogProps} className="sheet" aria-label="Menu główne">
+      <div className="flex h-full flex-col overflow-y-auto">
         <div className="menu-slat flex h-[var(--header-h)] shrink-0 items-center justify-between px-5" style={slatStyle(0)}>
-          <p className="font-display text-2xl font-bold">Menu główne</p>
+          <p className="text-muted">Menu główne</p>
           <button
             type="button"
             onClick={close}
@@ -34,7 +34,7 @@ export default function MobileMenu({ pathname, onClose }: MobileMenuProps) {
           </button>
         </div>
 
-        <nav aria-label="Menu mobilne" className="flex flex-1 flex-col gap-1.5">
+        <nav aria-label="Menu mobilne" className="flex flex-1 flex-col border-y border-line">
           {navigation.map(({ label, href }, index) => {
             const isActive = pathname === href;
             return (
@@ -45,9 +45,9 @@ export default function MobileMenu({ pathname, onClose }: MobileMenuProps) {
                 aria-current={isActive ? "page" : undefined}
                 onClick={close}
                 style={slatStyle(index + 1)}
-                className="menu-slat flex min-h-16 flex-1 items-center px-5 font-display text-[clamp(2.75rem,8.5svh,4.5rem)] font-extrabold leading-none active:bg-brass active:text-brass-ink"
+                className="menu-slat flex min-h-16 flex-1 items-center px-5 font-display text-[clamp(2.75rem,8.5svh,4.75rem)] font-semibold leading-none active:text-brass"
               >
-                <span className={isActive ? "border-b-[6px] border-brass" : ""}>{label}</span>
+                <span className={isActive ? "border-b-2 border-brass pb-1" : ""}>{label}</span>
               </Link>
             );
           })}

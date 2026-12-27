@@ -16,7 +16,7 @@ export default function FAQContent({ faqItems }: FAQContentProps) {
             <p className="mt-2 max-w-[44ch] text-muted">
               Poniżej znajdziesz odpowiedzi na najczęściej zadawane pytania
               dotyczące naszych usług i produktów. Jeśli nie znajdziesz odpowiedzi
-              na swoje pytanie, <Link href="/kontakt" className="font-semibold text-ink underline decoration-brass decoration-[3px] underline-offset-4">skontaktuj się z nami</Link>.
+              na swoje pytanie, <Link href="/kontakt" className="font-medium text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-brass hover:decoration-2">skontaktuj się z nami</Link>.
             </p>
           </div>
         </header>

@@ -1,7 +1,20 @@
 import type { MetadataRoute } from "next";
-import { pages } from "@/lib/seo";
+import { featuredPreview, galleryPreviewItems } from "@/consts/galleryPreviewItems";
+import { galleryItems } from "@/consts/galleryItems";
+import { offers } from "@/consts/offerItems";
+import { pages, type PagePath } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
+// Photographs are listed so that image search finds those that open only in the gallery viewer.
+const images: Partial<Record<PagePath, string[]>> = {
+  "/": [featuredPreview, ...galleryPreviewItems].map(({ src }) => src),
+  "/oferta": offers.map(({ image }) => image),
+  "/galeria": galleryItems.flatMap((project) => project.images),
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.keys(pages).map((path) => ({ url: siteUrl(path) }));
+  return (Object.keys(pages) as PagePath[]).map((path) => ({
+    url: siteUrl(path),
+    images: images[path]?.map(siteUrl),
+  }));
 }

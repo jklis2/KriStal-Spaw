@@ -5,7 +5,7 @@ export const metadata = pageMetadata("/regulamin");
 
 export default function Terms() {
   return (
-    <LegalPage title="Regulamin" updated="Ostatnia aktualizacja: 22 maja 2025">
+    <LegalPage path="/regulamin" title="Regulamin" updated="Ostatnia aktualizacja: 22 maja 2025">
       <section>
         <h2>1. Postanowienia ogólne</h2>
         <div>
