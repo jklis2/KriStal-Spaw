@@ -1,6 +1,7 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+// Plain JS on purpose: a .ts config makes `next start` keep the SWC compiler
+// (about 80 MB) in memory.
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   // Oddzielny katalog dev zapobiega konfliktom z równoległym next build.
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   poweredByHeader: false,
@@ -9,6 +10,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF encoding retained ~1 GB RSS in the production image workload.
     formats: ['image/webp'],
+    // Every `quality` used by next/image must be listed here.
+    qualities: [60, 70, 75, 85],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,

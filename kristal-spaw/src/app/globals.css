@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Matches the headline font's metrics, so text does not shift while it loads. */
+@font-face {
+  font-family: "Big Shoulders Display Fallback";
+  src: local("Arial");
+  ascent-override: 146.71%;
+  descent-override: 31.76%;
+  line-gap-override: 0%;
+  size-adjust: 67.07%;
+}
+
 /*
  * Design tokens.
  * Light = hot-dip galvanised steel. Dark = anthracite powder coat (RAL 7016 family).

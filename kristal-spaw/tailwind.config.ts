@@ -20,7 +20,13 @@ export default {
       },
       fontFamily: {
         sans: ["var(--font-text)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Impact", "sans-serif"],
+        display: [
+          "var(--font-display)",
+          "var(--font-display-ext)",
+          "Big Shoulders Display Fallback",
+          "Impact",
+          "sans-serif",
+        ],
       },
       fontSize: {
         mega: ["clamp(5.5rem, min(14vw, 22svh), 15rem)", { lineHeight: "0.86", letterSpacing: "-0.012em" }],
