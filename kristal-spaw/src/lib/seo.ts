@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
+import { publishedArticles } from "@/consts/guideArticles";
 import { business, siteUrl } from "@/lib/site";
+
+interface PageInfo {
+  title: string;
+  description: string;
+  image: { url: string; alt: string; width: number; height: number; type?: string };
+}
 
 // 1200 × 630 JPEG crops of the site's own photographs; some social networks reject WebP and large files.
 const shareImage = (name: string, alt: string) => ({ url: `/og/${name}.jpg`, alt, width: 1200, height: 630, type: "image/jpeg" });
@@ -19,6 +26,11 @@ export const pages = {
   "/galeria": {
     title: "Galeria realizacji bram, ogrodzeń i balustrad",
     description: "Zobacz zdjęcia realizacji KriStal-Spaw: bram przesuwnych i dwuskrzydłowych, ogrodzeń, balustrad i indywidualnych projektów stalowych.",
+    image: shareImage("brama-ogrodzenie", "Brama dwuskrzydłowa z ogrodzeniem frontowym"),
+  },
+  "/poradnik": {
+    title: "Poradnik: bramy, ogrodzenia i konstrukcje",
+    description: "Praktyczne wskazówki i porady dotyczące wyboru, montażu oraz pielęgnacji bram, ogrodzeń i konstrukcji metalowych.",
     image: shareImage("brama-ogrodzenie", "Brama dwuskrzydłowa z ogrodzeniem frontowym"),
   },
   "/faq": {
@@ -41,18 +53,20 @@ export const pages = {
     description: "Informacje o przetwarzaniu danych osobowych, plikach cookies i prawach użytkowników serwisu KriStal-Spaw.",
     image: weldingPhoto,
   },
-} satisfies Record<string, { title: string; description: string; image: ReturnType<typeof shareImage> }>;
+} satisfies Record<string, PageInfo>;
 
 export type PagePath = keyof typeof pages;
 
-export function pageMetadata(path: PagePath): Metadata {
-  const page = pages[path];
+/** The guide joins the search index and the sitemap together with its first finished article. */
+export const isIndexable = (path: PagePath) => path !== "/poradnik" || publishedArticles.length > 0;
+
+export function buildMetadata(path: string, page: PageInfo, isIndexable = true): Metadata {
   const title = `${page.title} | ${business.name}`;
   return {
     title,
     description: page.description,
     alternates: { canonical: path },
-    robots: { "max-image-preview": "large" },
+    robots: isIndexable ? { "max-image-preview": "large" } : { index: false, follow: true },
     openGraph: {
       type: "website",
       locale: "pl_PL",
@@ -70,6 +84,8 @@ export function pageMetadata(path: PagePath): Metadata {
     },
   };
 }
+
+export const pageMetadata = (path: PagePath) => buildMetadata(path, pages[path], isIndexable(path));
 
 export const businessId = siteUrl("/#localbusiness");
 export const websiteId = siteUrl("/#website");
@@ -121,19 +137,24 @@ export const siteGraph = [
   },
 ];
 
+function breadcrumbList(trail: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: business.name, path: "/" }, ...trail].map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: siteUrl(path),
+    })),
+  };
+}
+
+const photo = ({ url, width, height }: PageInfo["image"]) => ({ "@type": "ImageObject", url: siteUrl(url), width, height });
+
 /** The page itself and, below the home page, its place in the site. */
 export function webPage(path: PagePath, type = "WebPage", extra: object = {}) {
   const url = siteUrl(path);
   const { title, description, image } = pages[path];
-  const breadcrumb = path === "/" ? {} : {
-    breadcrumb: {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: business.name, item: siteUrl("/") },
-        { "@type": "ListItem", position: 2, name: title, item: url },
-      ],
-    },
-  };
   return {
     "@type": type,
     "@id": `${url}#webpage`,
@@ -143,8 +164,31 @@ export function webPage(path: PagePath, type = "WebPage", extra: object = {}) {
     inLanguage: "pl-PL",
     isPartOf: { "@id": websiteId },
     about: { "@id": businessId },
-    primaryImageOfPage: { "@type": "ImageObject", url: siteUrl(image.url), width: image.width, height: image.height },
-    ...breadcrumb,
+    primaryImageOfPage: photo(image),
+    ...(path === "/" ? {} : { breadcrumb: breadcrumbList([{ name: title, path }]) }),
     ...extra,
+  };
+}
+
+/** A guide article, on a page of its own below /poradnik. */
+export function articleNode(path: string, { title, description, image }: PageInfo) {
+  const url = siteUrl(path);
+  return {
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    description,
+    image: photo(image),
+    inLanguage: "pl-PL",
+    author: { "@id": businessId },
+    publisher: { "@id": businessId },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: title,
+      isPartOf: { "@id": websiteId },
+      breadcrumb: breadcrumbList([{ name: "Poradnik", path: "/poradnik" }, { name: title, path }]),
+    },
   };
 }

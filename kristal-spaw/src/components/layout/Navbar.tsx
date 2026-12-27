@@ -7,7 +7,7 @@ import { PiList } from "react-icons/pi";
 import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import LogoMark from "@/components/ui/LogoMark";
-import { navigation } from "@/consts/navigation";
+import { isCurrentSection, navigation } from "@/consts/navigation";
 import { business } from "@/lib/site";
 
 export default function Navbar() {
@@ -30,13 +30,13 @@ export default function Navbar() {
 
         <nav aria-label="Nawigacja główna" className="hidden h-full items-stretch gap-2 lg:flex">
           {navigation.map(({ label, href }) => {
-            const isActive = pathname === href;
+            const isActive = isCurrentSection(pathname, href);
             return (
               <Link
                 key={href}
                 href={href}
                 prefetch={false}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={pathname === href ? "page" : isActive || undefined}
                 className={`group relative flex items-center px-3 transition-colors hover:text-ink ${isActive ? "text-ink" : "text-muted"}`}
               >
                 {label}

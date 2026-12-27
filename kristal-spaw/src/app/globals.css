@@ -256,11 +256,13 @@
   .faq-item { interpolate-size: allow-keywords; }
   .faq-item[open] > .faq-answer { overflow: clip; animation: faq-open 0.4s var(--ease-gate); }
 
-  /* ---------- Legal text ---------- */
-  .legal section { @apply grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-12; }
-  .legal section > h2 { @apply font-sans text-d3 font-medium tracking-[-0.015em] lg:col-span-4; }
-  .legal section > div { @apply max-w-[68ch] space-y-4 lg:col-span-8; }
-  .legal ul { @apply list-disc space-y-2 pl-5 marker:text-muted; }
+  /* ---------- Long texts: legal pages and guide articles ---------- */
+  .longform section { @apply grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-12; }
+  .longform section > h2 { @apply font-sans text-d3 font-medium tracking-[-0.015em] lg:col-span-4; }
+  .longform section > div { @apply max-w-[68ch] space-y-4 lg:col-span-8; }
+  .longform ul { @apply list-disc space-y-2 pl-5 marker:text-muted; }
+  .longform ol { @apply list-decimal space-y-2 pl-5 marker:text-muted; }
+  .longform h3 { @apply pt-4 text-d4; }
 }
 
 @layer utilities {

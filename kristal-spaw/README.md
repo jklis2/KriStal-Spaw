@@ -6,8 +6,14 @@ Instrukcja uruchomienia lokalnego znajduje się w [głównym README](../README.m
 
 - [`src/app`](src/app) zawiera strony, metadane i endpoint formularza kontaktowego.
 - [`src/components`](src/components) i [`src/containers`](src/containers) zawierają komponenty interfejsu i sekcje stron.
-- [`src/consts`](src/consts) zawiera treść oferty, galerii i FAQ.
+- [`src/consts`](src/consts) zawiera treść oferty, galerii, poradnika i FAQ.
 - [`public`](public) zawiera zdjęcia realizacji i inne zasoby statyczne.
+
+## Artykuły w poradniku
+
+Wszystkie artykuły są w pliku [`src/consts/guideArticles.ts`](src/consts/guideArticles.ts), w kolejności wyświetlania. Strony `/poradnik/<slug>` powstają podczas budowania aplikacji.
+
+Artykuł z tekstem zastępczym ma `published: false`, więc wyszukiwarki go nie indeksują i nie ma go w mapie strony. Po wpisaniu właściwej treści w polu `sections` ustaw `published: true`. Razem z pierwszym gotowym artykułem do indeksu i mapy strony trafi też `/poradnik`.
 
 ## Zmienne środowiskowe
 

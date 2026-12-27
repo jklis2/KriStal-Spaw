@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { PiX } from "react-icons/pi";
 import ThemeToggle from "@/components/theme/ThemeToggle";
-import { navigation } from "@/consts/navigation";
+import { isCurrentSection, navigation } from "@/consts/navigation";
 import { useModalDialog } from "@/hooks/useModalDialog";
 import { business } from "@/lib/site";
 
@@ -12,7 +12,8 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-const EXIT_MS = 560;
+// The last slat starts after all the others and takes 420 ms, as set for .menu-slat in globals.css.
+const EXIT_MS = 420 + (navigation.length + 1) * 32;
 const slatStyle = (index: number) => ({ "--i": index }) as React.CSSProperties;
 
 /** The menu closes over the page like a gate: every entry is one slat. */
@@ -36,13 +37,13 @@ export default function MobileMenu({ pathname, onClose }: MobileMenuProps) {
 
         <nav aria-label="Menu mobilne" className="flex flex-1 flex-col border-y border-line">
           {navigation.map(({ label, href }, index) => {
-            const isActive = pathname === href;
+            const isActive = isCurrentSection(pathname, href);
             return (
               <Link
                 key={href}
                 href={href}
                 prefetch={false}
-                aria-current={isActive ? "page" : undefined}
+                aria-current={pathname === href ? "page" : isActive || undefined}
                 onClick={close}
                 style={slatStyle(index + 1)}
                 className="menu-slat flex min-h-16 flex-1 items-center px-5 font-display text-[clamp(2.75rem,8.5svh,4.75rem)] font-semibold leading-none active:text-brass"
