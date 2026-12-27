@@ -1,11 +1,13 @@
 "use client";
 
 import Script from "next/script";
+import { useConsent } from "@/lib/use-consent";
 
 export default function Analytics() {
+  const consent = useConsent();
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-  if (!GA_ID) return null;
+  if (!GA_ID || consent !== "accepted") return null;
 
   return (
     <>

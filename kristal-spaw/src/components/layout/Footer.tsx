@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PiFacebookLogo, PiInstagramLogo } from "react-icons/pi";
 import SlatEdge from "@/components/ui/SlatEdge";
+import CookieSettingsButton from "@/components/ui/CookieSettingsButton";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { navigation } from "@/consts/navigation";
 import { business } from "@/lib/site";
@@ -74,20 +75,7 @@ export default function Footer() {
 
             <section className="lg:col-span-3">
               <h2 className="title text-d4">Bądźmy w kontakcie</h2>
-              <h3 className="mt-5 text-base">Newsletter</h3>
-              <p className="mt-1 max-w-[44ch] text-muted">
-                Zapisz się, aby otrzymywać najnowsze informacje i promocje.
-              </p>
-              <form aria-label="Formularz zapisu do newslettera" className="mt-4 flex max-w-lg flex-wrap items-end gap-4">
-                <input
-                  type="email"
-                  placeholder="Twój adres email"
-                  aria-label="Adres email do newslettera"
-                  className="field min-w-0 flex-[1_1_9.5rem]"
-                />
-                <button type="submit" className="btn btn-secondary min-h-11 shrink-0 px-5 py-2">Zapisz się</button>
-              </form>
-              <div className="mt-6 flex gap-2">
+              <div className="mt-3 flex gap-2">
                 {socialLinks.map(({ label, href, Icon }) => (
                   <a
                     key={label}
@@ -108,12 +96,13 @@ export default function Footer() {
             <p className="py-2 md:mr-auto">
               &copy; {new Date().getFullYear()} KriStal-Spaw. Wszelkie prawa zastrzeżone.
             </p>
-            <Link href="/polityka-prywatnosci" prefetch={false} className="py-2 hover:text-ink hover:underline">
+            <Link href="/polityka-prywatnosci" prefetch={false} className="whitespace-nowrap py-2 hover:text-ink hover:underline">
               Polityka prywatności
             </Link>
-            <Link href="/regulamin" prefetch={false} className="py-2 hover:text-ink hover:underline">
+            <Link href="/regulamin" prefetch={false} className="whitespace-nowrap py-2 hover:text-ink hover:underline">
               Regulamin
             </Link>
+            <CookieSettingsButton className="whitespace-nowrap py-2 hover:text-ink hover:underline" />
           </div>
         </div>
       </div>
