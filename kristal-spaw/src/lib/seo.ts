@@ -34,12 +34,6 @@ export const pages = {
     description: "Skontaktuj się z KriStal-Spaw w sprawie bezpłatnej wyceny. Sprawdź telefon, adres w Tresnej, godziny otwarcia i mapę dojazdu.",
     image: weldingPhoto,
   },
-  "/blog": {
-    title: "Blog",
-    description: "Blog KriStal-Spaw. Artykuły i poradniki są w przygotowaniu.",
-    image: weldingPhoto,
-    noIndex: true,
-  },
   "/regulamin": {
     title: "Regulamin serwisu",
     description: "Regulamin korzystania z serwisu KriStal-Spaw, w tym zasady kontaktu i składania reklamacji.",
@@ -50,7 +44,7 @@ export const pages = {
     description: "Informacje o przetwarzaniu danych osobowych, plikach cookies i prawach użytkowników serwisu KriStal-Spaw.",
     image: weldingPhoto,
   },
-} satisfies Record<string, { title: string; description: string; image: { url: string; alt: string; width: number; height: number }; noIndex?: boolean }>;
+} satisfies Record<string, { title: string; description: string; image: { url: string; alt: string; width: number; height: number } }>;
 
 export type PagePath = keyof typeof pages;
 
@@ -61,9 +55,7 @@ export function pageMetadata(path: PagePath): Metadata {
     title,
     description: page.description,
     alternates: { canonical: path },
-    robots: "noIndex" in page && page.noIndex
-      ? { index: false, follow: true }
-      : { "max-image-preview": "large" },
+    robots: { "max-image-preview": "large" },
     openGraph: {
       type: "website",
       locale: "pl_PL",

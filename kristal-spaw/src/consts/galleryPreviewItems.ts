@@ -1,32 +1,39 @@
-// Gallery preview items with descriptions
-export const galleryItems = [
-  {
-    src: "/galleryPreview/taras.webp", // Placeholder - replace with actual image path
-    alt: "Taras z balustradą oraz zadaszeniem",
-    category: "Tarasy",
-    featured: true
-  },
-  {
-    src: "/galleryPreview/balustrada_szklana.webp", // Placeholder - replace with actual image path
-    alt: "Balustrady Szklane",
-    category: "Balustrady"
-  },
-  {
-    src: "/galleryPreview/balustrada_schodowa.webp", // Placeholder - replace with actual image path
-    alt: "Balustrada schodowa",
-    category: "Balustrady"
-  },
-  {
-    src: "/galleryPreview/brama_ogrodzenie.webp", // Placeholder - replace with actual image path
-    alt: "Brama dwuskrzydłowa z ogrodzeniem frontowym",
-    category: "Bramy"
-  }
-];
+export interface GalleryPreviewItem {
+  src: string;
+  alt: string;
+  category: string;
+  width: number;
+  height: number;
+}
 
-// Fallback images if the actual paths don't exist yet
-export const fallbackImages = [
-  "/images/photoPlaceholder.webp",
-  "/images/photoPlaceholder.webp",
-  "/images/photoPlaceholder.webp",
-  "/images/photoPlaceholder.webp"
+export const featuredPreview: GalleryPreviewItem = {
+  src: "/galleryPreview/taras.webp",
+  alt: "Taras z balustradą oraz zadaszeniem",
+  category: "Tarasy",
+  width: 921,
+  height: 2048,
+};
+
+export const galleryPreviewItems: GalleryPreviewItem[] = [
+  {
+    src: "/galleryPreview/balustrada_szklana.webp",
+    alt: "Balustrady Szklane",
+    category: "Balustrady",
+    width: 1600,
+    height: 719,
+  },
+  {
+    src: "/galleryPreview/balustrada_schodowa.webp",
+    alt: "Balustrada schodowa",
+    category: "Balustrady",
+    width: 1600,
+    height: 739,
+  },
+  {
+    src: "/galleryPreview/brama_ogrodzenie.webp",
+    alt: "Brama dwuskrzydłowa z ogrodzeniem frontowym",
+    category: "Bramy",
+    width: 2048,
+    height: 921,
+  },
 ];

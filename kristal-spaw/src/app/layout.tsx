@@ -1,29 +1,24 @@
 import type { Metadata } from "next";
-import { Roboto, Oswald } from "next/font/google";
+import { Big_Shoulders_Display, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { siteOrigin } from "@/lib/site";
+import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import CookieBanner from "@/components/ui/CookieBanner";
 import Clarity from "@/components/Clarity";
 import Analytics from "@/components/Analytics";
 
-const roboto = Roboto({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-roboto",
+const display = Big_Shoulders_Display({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
   display: "swap",
-  preload: true,
-  adjustFontFallback: true,
 });
 
-const oswald = Oswald({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-oswald",
+const text = Instrument_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-text",
   display: "swap",
-  preload: true,
-  adjustFontFallback: true,
 });
 
 export const metadata: Metadata = {
@@ -36,14 +31,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pl">
-      <body
-        className={`${roboto.variable} ${oswald.variable} font-roboto antialiased bg-background text-foreground`}
-      >
+    // The head script may change data-theme before hydration.
+    <html
+      lang="pl"
+      data-theme={DEFAULT_THEME}
+      className={`${display.variable} ${text.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
         <Clarity />
         <Analytics />
+        <a
+          href="#tresc"
+          className="btn btn-primary fixed left-4 top-3 z-[60] -translate-y-24 focus:translate-y-0"
+        >
+          Przejdź do treści
+        </a>
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main id="tresc" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
         <CookieBanner />
       </body>

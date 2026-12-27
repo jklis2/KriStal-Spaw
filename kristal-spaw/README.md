@@ -6,7 +6,7 @@ Instrukcja uruchomienia lokalnego znajduje się w [głównym README](../README.m
 
 - [`src/app`](src/app) zawiera strony, metadane i endpoint formularza kontaktowego.
 - [`src/components`](src/components) i [`src/containers`](src/containers) zawierają komponenty interfejsu i sekcje stron.
-- [`src/consts`](src/consts) zawiera treść oferty, galerii, FAQ i bloga.
+- [`src/consts`](src/consts) zawiera treść oferty, galerii i FAQ.
 - [`public`](public) zawiera zdjęcia realizacji i inne zasoby statyczne.
 
 ## Zmienne środowiskowe

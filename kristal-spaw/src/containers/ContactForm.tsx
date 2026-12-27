@@ -1,15 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  FaCheckCircle,
-  FaComment,
-  FaEnvelope,
-  FaExclamationCircle,
-  FaPaperPlane,
-  FaPhone,
-  FaUser,
-} from "react-icons/fa";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { PiCheckCircleFill, PiCircleNotch, PiWarningCircleFill } from "react-icons/pi";
 
 type FormStatus = "idle" | "loading" | "success" | "error" | "rate_limited";
 
@@ -22,6 +14,15 @@ function validateClientSide(data: typeof INITIAL_FORM_DATA): string | null {
   if (!EMAIL_REGEX.test(data.email.trim())) return "Podaj poprawny adres email.";
   if (!data.message.trim()) return "Wiadomość jest wymagana.";
   return null;
+}
+
+function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block font-semibold">{label}</label>
+      {children}
+    </div>
+  );
 }
 
 export default function ContactForm() {
@@ -131,14 +132,10 @@ export default function ContactForm() {
     [status]
   );
 
-  const inputClasses = `w-full px-4 py-3 rounded-lg font-roboto
-                     focus:outline-none focus:border-weldingRed focus:ring-2 focus:ring-weldingRed/30
-                     transition-all duration-300 bg-white border border-gray-300 text-gray-900 placeholder-gray-400 hover:border-gray-400`;
-
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6"
+      className="relative space-y-6"
       aria-label="Formularz kontaktowy"
       aria-busy={isLoading}
       aria-describedby={statusMessage ? "contact-form-status" : undefined}
@@ -162,80 +159,40 @@ export default function ContactForm() {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="group">
-          <label htmlFor="name" className="block font-oswald mb-2 text-gray-700">
-            Imię i Nazwisko
-          </label>
+      <Field id="name" label="Imię i Nazwisko">
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+          required
+          disabled={isDisabled}
+          autoComplete="name"
+          aria-invalid={isNameInvalid ? "true" : "false"}
+          className="field"
+          placeholder="Jan Kowalski"
+        />
+      </Field>
 
-          <div className="relative">
-            <div
-              className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
-              aria-hidden="true"
-            >
-              <FaUser className="text-weldingRed/70 group-hover:text-weldingRed transition-colors duration-300" />
-            </div>
-
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              disabled={isDisabled}
-              autoComplete="name"
-              aria-invalid={isNameInvalid ? "true" : "false"}
-              className={`${inputClasses} pl-10`}
-              placeholder="Jan Kowalski"
-            />
-          </div>
-        </div>
-
-        <div className="group">
-          <label htmlFor="email" className="block font-oswald mb-2 text-gray-700">
-            Email
-          </label>
-
-          <div className="relative">
-            <div
-              className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
-              aria-hidden="true"
-            >
-              <FaEnvelope className="text-weldingRed/70 group-hover:text-weldingRed transition-colors duration-300" />
-            </div>
-
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              disabled={isDisabled}
-              autoComplete="email"
-              inputMode="email"
-              aria-invalid={isEmailInvalid ? "true" : "false"}
-              className={`${inputClasses} pl-10`}
-              placeholder="jan@example.com"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="group">
-        <label htmlFor="phone" className="block font-oswald mb-2 text-gray-700">
-          Telefon
-        </label>
-
-        <div className="relative">
-          <div
-            className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
-            aria-hidden="true"
-          >
-            <FaPhone className="text-weldingRed/70 group-hover:text-weldingRed transition-colors duration-300" />
-          </div>
-
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="email" label="Email">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            disabled={isDisabled}
+            autoComplete="email"
+            inputMode="email"
+            aria-invalid={isEmailInvalid ? "true" : "false"}
+            className="field"
+            placeholder="jan@example.com"
+          />
+        </Field>
+        <Field id="phone" label="Telefon">
           <input
             type="tel"
             id="phone"
@@ -245,120 +202,55 @@ export default function ContactForm() {
             disabled={isDisabled}
             autoComplete="tel"
             inputMode="tel"
-            className={`${inputClasses} pl-10`}
+            className="field"
             placeholder="+48 123 456 789"
           />
-        </div>
+        </Field>
       </div>
 
-      <div className="group">
-        <label htmlFor="message" className="block font-oswald mb-2 text-gray-700">
-          Wiadomość
-        </label>
-
-        <div className="relative">
-          <div
-            className="absolute top-3 left-0 flex items-start pl-3 pointer-events-none"
-            aria-hidden="true"
-          >
-            <FaComment className="text-weldingRed/70 group-hover:text-weldingRed transition-colors duration-300" />
-          </div>
-
-          <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            required
-            disabled={isDisabled}
-            rows={6}
-            aria-invalid={isMessageInvalid ? "true" : "false"}
-            className={`${inputClasses} pl-10 resize-none`}
-            placeholder="Opisz swój projekt..."
-          />
-        </div>
-      </div>
+      <Field id="message" label="Wiadomość">
+        <textarea
+          id="message"
+          name="message"
+          value={formData.message}
+          onChange={handleChange}
+          required
+          disabled={isDisabled}
+          rows={7}
+          aria-invalid={isMessageInvalid ? "true" : "false"}
+          className="field resize-y"
+          placeholder="Opisz swój projekt..."
+        />
+      </Field>
 
       {statusMessage && (
-        <div
+        <p
           id="contact-form-status"
           role={status === "success" ? "status" : "alert"}
           aria-live={status === "success" ? "polite" : "assertive"}
-          className={`flex items-center gap-2 p-3 rounded-lg text-sm font-roboto ${
-            status === "success"
-              ? "bg-green-500/10 text-green-400 border border-green-500/20"
-              : status === "rate_limited"
-              ? "bg-amber-500/10 text-amber-500 border border-amber-500/20"
-              : "bg-red-500/10 text-red-400 border border-red-500/20"
+          className={`flex animate-[fade-in_0.3s_ease-out] items-start gap-3 border-l-4 border-current bg-surface px-4 py-3.5 font-medium ${
+            status === "success" ? "text-success" : status === "rate_limited" ? "text-ink" : "text-danger"
           }`}
         >
           {status === "success" ? (
-            <FaCheckCircle className="flex-shrink-0" aria-hidden="true" />
+            <PiCheckCircleFill className="mt-0.5 shrink-0 text-xl" aria-hidden="true" />
           ) : (
-            <FaExclamationCircle className="flex-shrink-0" aria-hidden="true" />
+            <PiWarningCircleFill className="mt-0.5 shrink-0 text-xl" aria-hidden="true" />
           )}
-
           <span>
             {statusMessage}
             {cooldown > 0 && ` (${cooldown}s)`}
           </span>
-        </div>
+        </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isDisabled}
-        aria-disabled={isDisabled}
-        className={`w-full bg-weldingRed text-white font-oswald
-                 py-4 px-8 rounded-lg transition-all duration-300 flex items-center justify-center
-                 group relative overflow-hidden ${
-                   isDisabled
-                     ? "opacity-70 cursor-not-allowed"
-                     : "hover:bg-ctaOrange"
-                 }`}
-      >
-        <span className="relative z-10 mr-2">
-          {isLoading
-            ? "Wysyłanie..."
-            : cooldown > 0
-            ? `Zablokowano (${cooldown}s)`
-            : "Wyślij Wiadomość"}
-        </span>
-
-        {isLoading ? (
-          <svg
-            className="relative z-10 w-5 h-5 animate-spin"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-            />
-          </svg>
-        ) : cooldown <= 0 ? (
-          <FaPaperPlane
-            className="relative z-10 transform group-hover:translate-x-1 transition-transform duration-300"
-            aria-hidden="true"
-          />
-        ) : null}
-
-        {!isDisabled && (
-          <div
-            className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-ctaOrange to-weldingRed opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            aria-hidden="true"
-          />
-        )}
+      <button type="submit" disabled={isDisabled} aria-disabled={isDisabled} className="btn btn-primary w-full sm:w-auto sm:min-w-64">
+        {isLoading
+          ? "Wysyłanie..."
+          : cooldown > 0
+          ? `Zablokowano (${cooldown}s)`
+          : "Wyślij Wiadomość"}
+        {isLoading && <PiCircleNotch className="animate-spin text-xl" aria-hidden="true" />}
       </button>
     </form>
   );

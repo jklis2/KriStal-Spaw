@@ -1,213 +1,121 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { PiFacebookLogo, PiInstagramLogo } from "react-icons/pi";
+import ButtonLink from "@/components/ui/ButtonLink";
+import SlatEdge from "@/components/ui/SlatEdge";
+import { navigation } from "@/consts/navigation";
 import { business } from "@/lib/site";
-import { FaFacebook, FaInstagram, FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock } from "react-icons/fa";
+
+const { address, telephone, phoneHref, email, hours } = business;
+
+const socialLinks = [
+  { label: "Facebook", href: "https://facebook.com", Icon: PiFacebookLogo },
+  { label: "Instagram", href: "https://instagram.com", Icon: PiInstagramLogo },
+];
 
 export default function Footer() {
-  const { address, telephone, phoneHref, email, hours } = business;
   return (
-    <footer className="relative border-t-2 border-weldingRed bg-white text-gray-900">
-      {/* Decorative element */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-weldingRed via-ctaOrange to-weldingRed"></div>
-      
-      {/* Main footer content */}
-      <div className="container mx-auto px-6 py-16">
-        {/* Footer top with logo */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
-          <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-weldingRed to-ctaOrange p-0.5 shadow-xl transition-all duration-300 hover:shadow-weldingRed/50 hover:scale-105 group">
-            <div className="rounded-xl bg-zinc-900 flex items-center justify-center" style={{width: '140px', height: '140px'}}>
-              <Image 
-                src="/logo.svg" 
-                alt=""
-                width={130}
-                height={130}
-                className="w-full h-full p-1 drop-shadow-md"
-                loading="lazy"
-              />
-            </div>
-            
-            {/* Dekoracyjne elementy */}
-            <div className="absolute -top-6 -right-6 w-12 h-12 bg-weldingRed/10 rounded-full blur-xl"></div>
-            <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-ctaOrange/10 rounded-full blur-xl"></div>
-          </div>
-          
-          <div className="flex flex-col items-center md:items-start">
-            <p className="font-oswald text-3xl font-bold mb-2 text-gray-900">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-weldingRed to-ctaOrange">KriStal</span>-Spaw
-            </p>
-            <p className="text-sm max-w-md text-center md:text-left mb-4 text-gray-600">
-              Profesjonalizm połączony z doświadczeniem.
-            </p>
-            <div className="w-32 h-1 bg-gradient-to-r from-weldingRed to-ctaOrange rounded-full mb-4"></div>
-          </div>
-        </div>
-        
-        {/* Footer grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-          {/* Contact info */}
-          <div className="space-y-6">
-            <h2 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
-              Kontakt
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange" aria-hidden="true" />
-            </h2>
-            <div className="font-roboto space-y-5">
-              <div className={`flex items-start gap-4 group hover:translate-x-1 transition-all duration-300`}>
-                <div className="p-3 rounded-lg flex-shrink-0 group-hover:bg-weldingRed group-hover:text-white transition-all duration-300 bg-industrialGray">
-                  <FaMapMarkerAlt className="text-weldingRed group-hover:text-white transition-colors duration-300" />
-                </div>
-                <div>
-                  <p className="font-medium mb-1 text-gray-900">Adres</p>
-                  <p className="text-gray-600">{address.streetAddress}, {address.postalCode} {address.addressLocality}</p>
-                </div>
-              </div>
-              
-              <div className={`flex items-start gap-4 group hover:translate-x-1 transition-all duration-300`}>
-                <div className="p-3 rounded-lg flex-shrink-0 group-hover:bg-weldingRed group-hover:text-white transition-all duration-300 bg-industrialGray">
-                  <FaPhone className="text-weldingRed group-hover:text-white transition-colors duration-300" />
-                </div>
-                <div>
-                  <p className="font-medium mb-1 text-gray-900">Telefon</p>
-                  <p className="text-gray-600"><a href={phoneHref} className="hover:text-ctaOrange transition-colors duration-300">{telephone}</a></p>
-                </div>
-              </div>
-              
-              <div className={`flex items-start gap-4 group hover:translate-x-1 transition-all duration-300`}>
-                <div className="p-3 rounded-lg flex-shrink-0 group-hover:bg-weldingRed group-hover:text-white transition-all duration-300 bg-industrialGray">
-                  <FaEnvelope className="text-weldingRed group-hover:text-white transition-colors duration-300" />
-                </div>
-                <div>
-                  <p className="font-medium mb-1 text-gray-900">E-mail</p>
-                  <p className="text-gray-600"><a href={`mailto:${email}`} className="hover:text-ctaOrange transition-colors duration-300">{email}</a></p>
-                </div>
-              </div>
-              
-              <div className={`flex items-start gap-4 group hover:translate-x-1 transition-all duration-300`}>
-                <div className="p-3 rounded-lg flex-shrink-0 group-hover:bg-weldingRed group-hover:text-white transition-all duration-300 bg-industrialGray">
-                  <FaClock className="text-weldingRed group-hover:text-white transition-colors duration-300" />
-                </div>
-                <div>
-                  <p className="font-medium mb-1 text-gray-900">Godziny pracy</p>
-                  {hours.map(({ label, opens, closes }) => (
-                    <p key={label} className="text-gray-600">{label}: {opens}–{closes}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Quick links */}
-          <div className="space-y-6">
-            <h2 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
-              Szybkie linki
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange" aria-hidden="true" />
-            </h2>
-            <nav aria-label="Linki w stopce" className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
-              <Link 
-                href="/" prefetch={false}
-                className="font-roboto inline-flex items-center hover:translate-x-2 hover:text-ctaOrange transition-all duration-300 text-gray-700"
-              >
-                <span className="mr-2 text-weldingRed">→</span>
-                Start
-              </Link>
-              {["Oferta", "Galeria", "Blog", "FAQ", "Kontakt"].map((item) => (
-                <Link
-                  key={item}
-                  href={`/${item.toLowerCase().replace(" ", "-")}`} prefetch={false}
-                  className="font-roboto inline-flex items-center hover:translate-x-2 hover:text-ctaOrange transition-all duration-300 text-gray-700"
-                >
-                  <span className="mr-2 text-weldingRed">→</span>
-                  {item}
-                </Link>
-              ))}
-            </nav>
-            
-            <div className="mt-8 p-4 rounded-lg bg-industrialGray">
-              <h3 className="font-oswald text-lg font-bold mb-2 text-gray-900">Potrzebujesz wyceny?</h3>
-              <p className="text-sm mb-4 text-gray-600">
+    <footer className="relative">
+      <SlatEdge />
+      <div className="tone-deep">
+        <div className="shell pb-10 pt-16 lg:pt-20">
+          <div className="grid items-end gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <h2 className="text-d1">Potrzebujesz wyceny?</h2>
+              <p className="mt-6 max-w-[46ch] text-lead text-muted">
                 Skontaktuj się z nami, aby otrzymać bezpłatną wycenę Twojego projektu.
               </p>
-              <Link href="/kontakt" prefetch={false} className="inline-block bg-weldingRed text-white px-4 py-2 rounded font-medium hover:bg-ctaOrange transition-all duration-300">
-                  Zapytaj o wycenę
-              </Link>
+              <ButtonLink href="/kontakt" prefetch={false} className="mt-8">Zapytaj o wycenę</ButtonLink>
+            </div>
+            <div className="flex items-center gap-6 lg:col-span-4 lg:justify-end">
+              <Image src="/logo.svg" alt="" width={176} height={176} loading="lazy" className="h-32 w-32 rounded-profile lg:h-44 lg:w-44" />
+              <div>
+                <p className="font-display text-3xl font-extrabold leading-none">KriStal-Spaw</p>
+                <p className="mt-2 max-w-[18ch] leading-snug text-muted">Profesjonalizm połączony z doświadczeniem.</p>
+              </div>
             </div>
           </div>
-          
-          {/* Social media and newsletter */}
-          <div className="space-y-6">
-            <h2 className="font-oswald text-xl font-bold text-weldingRed mb-6 relative inline-block">
-              Bądźmy w kontakcie
-              <span className="absolute -bottom-2 left-0 w-12 h-0.5 bg-ctaOrange" aria-hidden="true" />
-            </h2>
-            
-            {/* Social media */}
-            <div className="flex gap-4 mb-8">
-              <Link 
-                href="https://facebook.com" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg hover:bg-weldingRed hover:text-white hover:scale-110 transition-all duration-300 bg-industrialGray"
-                aria-label="Facebook"
-              >
-                <FaFacebook className="text-xl text-weldingRed hover:text-white transition-colors duration-300" />
-              </Link>
-              <Link 
-                href="https://instagram.com" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-lg hover:bg-weldingRed hover:text-white hover:scale-110 transition-all duration-300 bg-industrialGray"
-                aria-label="Instagram"
-              >
-                <FaInstagram className="text-xl text-weldingRed hover:text-white transition-colors duration-300" />
-              </Link>
 
-            </div>
-            
-            {/* Newsletter */}
-            <div className="p-6 rounded-lg bg-industrialGray">
-              <h3 className="font-oswald text-lg font-bold mb-2 text-gray-900">Newsletter</h3>
-              <p className="text-sm mb-4 text-gray-600">
+          <div className="mt-16 grid gap-x-10 gap-y-14 border-t border-line pt-12 md:grid-cols-[3fr_2fr] lg:mt-24 lg:grid-cols-12">
+            <section className="lg:col-span-5">
+              <h2 className="text-d4">Kontakt</h2>
+              <dl className="mt-5 grid gap-x-6 sm:grid-cols-[auto_1fr] sm:gap-y-3 [&_dd]:mb-4 [&_dt]:text-sm [&_dt]:text-muted sm:[&_dd]:mb-0 sm:[&_dt]:text-base">
+                <dt>Adres</dt>
+                <dd>{address.streetAddress}, {address.postalCode} {address.addressLocality}</dd>
+                <dt>Telefon</dt>
+                <dd><a href={phoneHref} className="link">{telephone}</a></dd>
+                <dt>E-mail</dt>
+                <dd className="min-w-0"><a href={`mailto:${email}`} className="link break-words">{email}</a></dd>
+                <dt>Godziny pracy</dt>
+                <dd>
+                  {hours.map(({ label, opens, closes }) => (
+                    <p key={label}>{label}: {opens}–{closes}</p>
+                  ))}
+                </dd>
+              </dl>
+            </section>
+
+            <section className="lg:col-span-3">
+              <h2 className="text-d4">Szybkie linki</h2>
+              <nav aria-label="Linki w stopce" className="mt-3">
+                <ul className="grid grid-cols-2 gap-x-6 lg:grid-cols-1">
+                  {navigation.map(({ label, href }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        prefetch={false}
+                        className="inline-block py-1.5 decoration-brass decoration-[3px] underline-offset-8 hover:underline"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </section>
+
+            <section className="md:col-span-2 lg:col-span-4">
+              <h2 className="text-d4">Bądźmy w kontakcie</h2>
+              <h3 className="mt-5 font-sans text-base font-semibold">Newsletter</h3>
+              <p className="mt-1 max-w-[44ch] text-muted">
                 Zapisz się, aby otrzymywać najnowsze informacje i promocje.
               </p>
-              <form aria-label="Formularz zapisu do newslettera" className="flex flex-col space-y-3">
-                <input 
-                  type="email" 
+              <form aria-label="Formularz zapisu do newslettera" className="mt-4 flex max-w-lg flex-col gap-3 sm:flex-row">
+                <input
+                  type="email"
                   placeholder="Twój adres email"
                   aria-label="Adres email do newslettera"
-                  className="px-4 py-2 rounded border focus:outline-none focus:ring-2 focus:ring-weldingRed bg-white border-gray-300 text-gray-900 placeholder-gray-400"
+                  className="field min-w-0 flex-1"
                 />
-                <button 
-                  type="submit" 
-                  className="bg-weldingRed text-white px-4 py-2 rounded font-medium hover:bg-ctaOrange transition-all duration-300"
-                >
-                  Zapisz się
-                </button>
+                <button type="submit" className="btn btn-secondary shrink-0">Zapisz się</button>
               </form>
-            </div>
+              <div className="mt-6 flex gap-2">
+                {socialLinks.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="-ml-2 mr-2 flex h-11 w-11 items-center justify-center rounded-profile text-[1.75rem] transition-colors hover:bg-brass hover:text-brass-ink"
+                  >
+                    <Icon aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </section>
           </div>
-        </div>
-      </div>
-      
-      {/* Footer bottom */}
-      <div className="border-t border-gray-200">
-        <div className="container mx-auto px-6 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-center md:text-left font-roboto text-sm mb-4 md:mb-0 text-gray-600">
+
+          <div className="mt-14 flex flex-col gap-x-8 gap-y-4 border-t border-line pt-8 text-sm text-muted md:flex-row">
+            <p className="md:mr-auto">
               &copy; {new Date().getFullYear()} KriStal-Spaw. Wszelkie prawa zastrzeżone.
             </p>
-            <div className="flex space-x-6">
-              <Link 
-                href="/polityka-prywatnosci" prefetch={false}
-                className="text-sm hover:text-ctaOrange transition-colors duration-300 text-gray-600"
-              >
-                Polityka prywatności
-              </Link>
-              <Link 
-                href="/regulamin" prefetch={false}
-                className="text-sm hover:text-ctaOrange transition-colors duration-300 text-gray-600"
-              >
-                Regulamin
-              </Link>
-            </div>
+            <Link href="/polityka-prywatnosci" prefetch={false} className="hover:text-ink hover:underline">
+              Polityka prywatności
+            </Link>
+            <Link href="/regulamin" prefetch={false} className="hover:text-ink hover:underline">
+              Regulamin
+            </Link>
           </div>
         </div>
       </div>

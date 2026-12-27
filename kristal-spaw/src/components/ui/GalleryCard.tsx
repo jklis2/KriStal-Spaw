@@ -1,87 +1,67 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
+import type { GalleryItem } from "@/consts/galleryItems";
+import { photoCountLabel } from "@/lib/photo-count";
 
-interface GalleryCardProps {
-  title: string;
-  imageAlt: string;
-  category: string;
-  image: string;
-  imageCount: number;
-  index?: number;
-  onOpen: () => void;
+export interface GalleryProject extends GalleryItem {
+  /** Width / height of the cover photo. */
+  coverRatio: number;
 }
 
-const GalleryCard: React.FC<GalleryCardProps> = ({
-  title,
-  imageAlt,
-  category,
-  image,
-  imageCount,
-  index = 0,
-  onOpen,
-}) => {
-  const imageCountLabel = `${imageCount} ${
-    imageCount === 1
-      ? "zdjęcie"
-      : imageCount % 10 >= 2 && imageCount % 10 <= 4 &&
-          (imageCount % 100 < 12 || imageCount % 100 > 14)
-        ? "zdjęcia"
-        : "zdjęć"
-  }`;
+interface GalleryCardProps {
+  project: GalleryProject;
+  onOpen: (id: number) => void;
+}
+
+// Very tall and very wide phone panoramas are trimmed a little to keep rows balanced.
+const MIN_RATIO = 0.74;
+const MAX_RATIO = 1.9;
+
+/** A cover in a justified row: tiles share one height and grow in proportion to their own shape. */
+export default function GalleryCard({ project, onOpen }: GalleryCardProps) {
+  const { id, title, imageAlt, category, images, coverRatio } = project;
+  const ratio = Math.min(MAX_RATIO, Math.max(MIN_RATIO, coverRatio));
+  const countLabel = photoCountLabel(images.length);
+  // A cropped panorama is rendered wider than its tile, so it needs a larger source.
+  const sourceScale = Math.max(1, coverRatio / ratio);
 
   return (
-    <article
-      className="group relative overflow-hidden rounded-lg
-               hover:shadow-xl hover:shadow-weldingRed/10 transition-all duration-300 animate-fade-up bg-white shadow-md"
-      style={{ animationDelay: `${index * 50}ms` }}
-      aria-label={imageAlt}
-      itemScope
-      itemType="https://schema.org/ImageObject"
+    <li
+      className="min-w-0 max-w-full [flex-basis:calc(var(--ratio)*var(--row))]"
+      style={{ "--ratio": ratio, flexGrow: ratio * 100 } as React.CSSProperties}
     >
-      <button
-        type="button"
-        onClick={onOpen}
-        className="block w-full cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-weldingRed focus-visible:ring-offset-2"
-        aria-label={`Powiększ zdjęcie: ${imageAlt}, ${imageCountLabel}`}
-      >
-        <figure className="aspect-square relative m-0">
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            loading="lazy"
-            decoding="async"
-            sizes="(min-width: 1280px) 389px, (min-width: 1024px) calc((100vw - 112px) / 3), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 48px)"
-            quality={70}
-            className="object-cover transform group-hover:scale-105 transition-transform duration-500"
-            itemProp="contentUrl"
-          />
-
-          <figcaption className="sr-only" itemProp="caption">
-            {title}
-          </figcaption>
-
-          <div
-            className="absolute top-4 right-4 bg-weldingRed text-white text-xs font-medium py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            aria-hidden="true"
-          >
-            {category}
-          </div>
-          <span className="absolute bottom-4 right-4 rounded bg-black/65 px-2.5 py-1 text-xs font-medium text-white">
-            {imageCountLabel}
-          </span>
-        </figure>
-
-        <div
-          className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-weldingRed to-ctaOrange transform origin-left 
-                    scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
-          aria-hidden="true"
-        />
-      </button>
-    </article>
+      <article aria-label={imageAlt} itemScope itemType="https://schema.org/ImageObject">
+        <button
+          type="button"
+          onClick={() => onOpen(id)}
+          className="group block w-full text-left"
+          aria-label={`Powiększ zdjęcie: ${imageAlt}, ${countLabel}`}
+        >
+          <figure>
+            <div className="relative overflow-hidden bg-surface" style={{ aspectRatio: ratio }}>
+              <Image
+                src={images[0]}
+                alt={imageAlt}
+                fill
+                loading="lazy"
+                decoding="async"
+                sizes={`(min-width: 768px) ${Math.round(ratio * 27 * sourceScale)}vw, ${Math.round(Math.min(100, ratio * 70) * sourceScale)}vw`}
+                quality={70}
+                className="object-cover transition-transform duration-700 ease-gate group-hover:scale-[1.04]"
+                itemProp="contentUrl"
+              />
+              <span
+                className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-brass transition-transform duration-500 ease-gate group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                aria-hidden="true"
+              />
+            </div>
+            <div className="mt-2.5 text-sm leading-snug md:text-[0.9375rem]" aria-hidden="true">
+              <p className="font-semibold">{imageAlt}</p>
+              <p className="mt-0.5 text-[0.8125rem] text-muted md:text-sm">{category}, {countLabel}</p>
+            </div>
+            <figcaption className="sr-only" itemProp="caption">{title}</figcaption>
+          </figure>
+        </button>
+      </article>
+    </li>
   );
-};
-
-export default React.memo(GalleryCard);
+}

@@ -1,41 +1,22 @@
-import { FaChevronDown, FaQuestionCircle, FaRegLightbulb } from "react-icons/fa";
-
 interface FAQAccordionProps {
   items: { question: string; answer: string }[];
 }
 
 export default function FAQAccordion({ items }: FAQAccordionProps) {
   return (
-    <ul className="space-y-6 w-full max-w-3xl mx-auto" aria-label="Pytania i odpowiedzi">
-      {items.map(({ question, answer }, index) => (
-        <li key={question}>
-          <details
-            name="faq"
-            className="group/faq backdrop-blur-sm rounded-lg overflow-hidden border transition-colors duration-300 animate-fade-up bg-white border-gray-200 hover:border-weldingRed/30 shadow-sm"
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            <summary className="w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden px-6 py-5 flex items-center justify-between gap-3 text-left">
-              <span
-                className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-300 bg-industrialGray text-weldingRed group-open/faq:bg-weldingRed group-open/faq:text-white"
-                aria-hidden="true"
-              >
-                <FaQuestionCircle className="group-open/faq:hidden" />
-                <FaRegLightbulb className="hidden group-open/faq:block" />
-              </span>
-              <h3 className="flex-1 text-xl font-oswald text-gray-900 group-hover/faq:text-weldingRed group-open/faq:text-weldingRed">
-                {question}
-              </h3>
-              <span
-                className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 bg-industrialGray text-weldingRed group-open/faq:bg-weldingRed group-open/faq:text-white group-open/faq:rotate-180"
-                aria-hidden="true"
-              >
-                <FaChevronDown className="text-sm" />
+    <ul className="border-b border-line" aria-label="Pytania i odpowiedzi">
+      {items.map(({ question, answer }) => (
+        <li key={question} className="border-t border-line">
+          <details name="faq" className="faq-item group">
+            <summary className="flex cursor-pointer list-none items-center gap-6 py-6 lg:py-7 [&::-webkit-details-marker]:hidden">
+              <h3 className="flex-1 text-d3">{question}</h3>
+              <span className="relative h-11 w-11 shrink-0 rounded-profile transition-colors duration-300 group-open:bg-brass group-open:text-brass-ink group-hover:bg-brass group-hover:text-brass-ink" aria-hidden="true">
+                <span className="absolute left-1/2 top-1/2 h-[3px] w-5 -translate-x-1/2 -translate-y-1/2 bg-current" />
+                <span className="absolute left-1/2 top-1/2 h-[3px] w-5 -translate-x-1/2 -translate-y-1/2 rotate-90 bg-current transition-transform duration-500 ease-gate group-open:rotate-0" />
               </span>
             </summary>
-            <div className="px-6 pb-6">
-              <div className="pt-3 border-t border-weldingRed/20 mt-1">
-                <p className="font-roboto mt-3 leading-relaxed text-gray-600">{answer}</p>
-              </div>
+            <div className="faq-answer">
+              <p className="max-w-[62ch] pb-8 pr-6 text-lead text-muted">{answer}</p>
             </div>
           </details>
         </li>

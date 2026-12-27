@@ -62,7 +62,7 @@ try {
   assert.ok(ready, 'Production server did not become ready');
   await sleep(1500);
   report('startup');
-  const pages = ['/', '/galeria', '/oferta', '/kontakt', '/faq', '/blog', '/regulamin', '/polityka-prywatnosci'];
+  const pages = ['/', '/galeria', '/oferta', '/kontakt', '/faq', '/regulamin', '/polityka-prywatnosci'];
   for (let i = 0; i < 120; i++) {
     await request(pages[i % pages.length]);
     if (i === 7) { await sleep(600); report('8 pages'); }

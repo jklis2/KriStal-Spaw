@@ -2,154 +2,293 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens.
+ * Light = hot-dip galvanised steel. Dark = anthracite powder coat (RAL 7016 family).
+ * Brass comes from the company logo. Values are RGB channels for Tailwind alpha support.
+ */
 @layer base {
   :root {
-    --background: #FAFAFA;
-    --background-light: #FFFFFF;
-    --foreground: #2D2D2D;
+    color-scheme: light;
+    --bg: 226 230 231;
+    --surface: 240 243 243;
+    --ink: 27 33 36;
+    --muted: 72 83 88;
+    --line: 184 192 195;
+    --brass: 236 203 58;
+    --brass-ink: 27 33 36;
+    --danger: 163 32 24;
+    --success: 22 101 62;
+
+    --deep-bg: 46 54 58;
+    --deep-surface: 58 67 72;
+    --deep-ink: 236 240 240;
+    --deep-muted: 181 191 195;
+    --deep-line: 88 99 105;
+
+    --header-h: 4.5rem;
+    --slat-gap: 0.625rem;
+    --edge-h: 6.5rem;
+    --ease-gate: cubic-bezier(0.7, 0, 0.15, 1);
   }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: 30 37 41;
+    --surface: 41 50 55;
+    --ink: 232 236 236;
+    --muted: 163 175 180;
+    --line: 66 78 84;
+    --brass: 240 210 78;
+    --danger: 255 158 146;
+    --success: 134 217 170;
+
+    --deep-bg: 15 19 21;
+    --deep-surface: 27 33 36;
+    --deep-ink: 232 236 236;
+    --deep-muted: 157 169 174;
+    --deep-line: 52 62 67;
+  }
+
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-[1.0625rem] leading-[1.65] text-ink antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-extrabold;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--ink));
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px rgb(var(--brass));
+  }
+
+  ::selection { background: rgb(var(--brass)); color: rgb(var(--brass-ink)); }
 }
 
-/* Custom animations */
+@layer components {
+  /* Re-declares the tokens, so any component placed inside adapts without variants. */
+  .tone-deep {
+    --bg: var(--deep-bg);
+    --surface: var(--deep-surface);
+    --ink: var(--deep-ink);
+    --muted: var(--deep-muted);
+    --line: var(--deep-line);
+    --danger: 255 158 146;
+    --success: 134 217 170;
+    @apply bg-bg text-ink;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-[100rem];
+    padding-inline: clamp(1.25rem, 4.4vw, 4.5rem);
+  }
+
+  /* Labels are written in capitals in the content; they are set quietly, in sentence case. */
+  .label { @apply inline-block font-semibold lowercase first-letter:uppercase; }
+
+  /* Buttons: a brass bar slides across, the way a bolt does. */
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-profile px-7 py-3 text-base font-semibold leading-tight;
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: 0% 100%;
+    transition: background-size 0.45s var(--ease-gate), color 0.3s, border-color 0.3s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { @apply cursor-not-allowed opacity-60; }
+
+  .btn-primary {
+    @apply bg-brass text-brass-ink;
+    background-image: linear-gradient(rgb(var(--ink)), rgb(var(--ink)));
+  }
+  .btn-secondary {
+    @apply border border-ink/50 text-ink;
+    background-image: linear-gradient(rgb(var(--ink)), rgb(var(--ink)));
+  }
+  /* Brass is the same in both themes, so this one keeps fixed colours. */
+  .btn-on-brass {
+    background-color: rgb(var(--brass-ink));
+    background-image: linear-gradient(#fff, #fff);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .btn:not(:disabled):hover { @apply border-ink text-bg; background-size: 100% 100%; }
+    .btn-on-brass:not(:disabled):hover { color: rgb(var(--brass-ink)); }
+  }
+
+  .link {
+    @apply font-semibold text-ink;
+    background: linear-gradient(rgb(var(--brass)), rgb(var(--brass))) left 100% / 100% 3px no-repeat;
+    padding-bottom: 0.3em;
+    transition: background-size 0.35s var(--ease-gate), color 0.2s;
+  }
+  .link:hover { background-size: 100% 0.6em; }
+
+  .field {
+    @apply block w-full rounded-profile border border-muted/60 bg-surface px-4 py-3.5 text-base text-ink transition-colors placeholder:text-muted/80 hover:border-ink;
+  }
+  .field:focus-visible { @apply border-ink; outline-offset: 0; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .field:disabled { @apply opacity-60; }
+
+  /* ---------- Gate: the page's slats laid over a photograph ---------- */
+  .gate-hero {
+    @apply relative isolate flex flex-col overflow-hidden;
+    background: rgb(var(--deep-bg));
+    --opening: 42svh;
+  }
+  .gate-hero[data-size="page"] { --opening: 30svh; }
+  .gate-photo { @apply absolute inset-x-0 top-0 -z-10; height: calc(var(--opening) + 13rem); }
+  .gate-opening { @apply relative shrink-0 overflow-hidden; height: var(--opening); }
+  .gate-leaf { @apply absolute inset-0 flex flex-col; gap: var(--slat-gap); padding-bottom: var(--slat-gap); transform: translateX(-101%); }
+  .gate { @apply relative -mb-px flex flex-1 flex-col; gap: var(--slat-gap); }
+  .gate-post { @apply hidden; }
+  .slat { @apply relative bg-bg; }
+  .slat-body { padding-inline: clamp(1.25rem, 4.4vw, 4.5rem); }
+  .slat-fill { @apply hidden; }
+
+  [data-theme="dark"] .slat { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
+
+  @media (min-width: 64rem) {
+    .gate-hero { height: calc(100svh - var(--header-h)); min-height: 41rem; max-height: 68rem; --leaf: 57%; }
+    .gate-hero[data-size="page"] { height: 54svh; min-height: 27rem; max-height: 38rem; }
+    .gate-photo { height: auto; bottom: 0; left: 30%; mask-image: linear-gradient(90deg, transparent, #000 38%); }
+    .gate-opening { @apply hidden; }
+    .gate { @apply mb-0 flex-none; height: 100%; width: var(--leaf); }
+    /* Slats continue past the left edge so the closed gate still covers the screen. */
+    .slat::before { content: ""; @apply absolute inset-y-0 bg-bg; right: calc(100% - 1px); width: 100vw; }
+    .slat-fill { @apply block min-h-0 flex-1; }
+    .slat-body { padding-left: calc(max(0px, (100vw - 100rem) / 2) + clamp(1.25rem, 4.4vw, 4.5rem)); padding-right: 2.5rem; }
+    .gate-post { @apply absolute inset-y-0 left-full block w-7 bg-ink; }
+    [data-theme="dark"] .gate-post { background: rgb(var(--surface)); }
+    /* Pull handle ("antaba") */
+    .gate-post::after {
+      content: ""; @apply absolute left-1/2 top-1/2 h-40 w-2.5 rounded-full;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, #8d989c, #f5f7f7 45%, #7c878b);
+      box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
+    }
+  }
+
+  /* Short laptop screens: thinner slats keep the buttons above the fold. */
+  @media (min-width: 64rem) and (max-height: 47rem) {
+    .gate-hero[data-size="home"] { min-height: 36rem; }
+    .gate-hero[data-size="home"] .slat-body { padding-block: 0.7rem; }
+  }
+
+  /* Slats thickening into the next section. */
+  .slat-edge {
+    @apply pointer-events-none -mb-px block w-full;
+    height: var(--edge-h);
+    background: linear-gradient(
+      to bottom,
+      transparent 14%, rgb(var(--deep-bg)) 14% 17%,
+      transparent 17% 32%, rgb(var(--deep-bg)) 32% 39%,
+      transparent 39% 52%, rgb(var(--deep-bg)) 52% 64%,
+      transparent 64% 74%, rgb(var(--deep-bg)) 74% 92%,
+      transparent 92% 97%, rgb(var(--deep-bg)) 97%
+    );
+  }
+
+  /* ---------- Dialogs ---------- */
+  dialog.sheet { @apply fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-ink; }
+
+  .menu {
+    background: rgb(var(--deep-bg));
+    animation: fade-in 0.3s ease-out;
+    transition: background-color 0.3s 0.25s;
+  }
+  .menu[data-closing] { background: transparent; }
+
+  .menu-slat {
+    @apply bg-bg;
+    transform: translateX(0);
+    transition: transform 0.42s var(--ease-gate);
+    transition-delay: calc(var(--i) * 32ms);
+    animation: gate-in 0.42s var(--ease-gate) calc(var(--i) * 32ms) backwards;
+  }
+  [data-closing] .menu-slat { transform: translateX(-101%); }
+
+  .viewer { animation: fade-in 0.28s ease-out; transition: opacity 0.22s; }
+  .viewer[data-closing] { opacity: 0; }
+  .viewer-slide {
+    @apply absolute inset-0;
+    transform: translate3d(calc(var(--offset) * (100% + 1.5rem) + var(--drag, 0px)), 0, 0);
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1);
+  }
+  [data-dragging] .viewer-slide { transition: none; }
+  .viewer-btn {
+    @apply inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-profile px-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg disabled:pointer-events-none disabled:opacity-35;
+  }
+
+  /* Lettering cut from horizontal slats (404 and error pages). */
+  .status-code {
+    color: transparent;
+    background: repeating-linear-gradient(rgb(var(--ink)) 0 0.085em, transparent 0.085em 0.11em);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  /* ---------- FAQ ---------- */
+  /* Grows to its natural height where interpolate-size is supported, opens at once elsewhere. */
+  .faq-item { interpolate-size: allow-keywords; }
+  .faq-item[open] > .faq-answer { overflow: clip; animation: faq-open 0.4s var(--ease-gate); }
+
+  /* ---------- Legal text ---------- */
+  .legal section { @apply grid gap-x-12 gap-y-4 border-t border-line py-10 lg:grid-cols-12; }
+  .legal section > h2 { @apply text-d3 lg:col-span-4; }
+  .legal section > div { @apply max-w-[68ch] space-y-4 lg:col-span-8; }
+  .legal ul { @apply list-disc space-y-2 pl-5 marker:text-muted; }
+}
+
 @layer utilities {
-  /* Slow zoom animation for hero background */
-  .animate-slow-zoom {
-    animation: slow-zoom 30s ease-in-out infinite alternate;
-    will-change: transform;
-    transform: translateZ(0);
-  }
-  
-  @keyframes slow-zoom {
-    from { transform: scale(1.05) translateZ(0); }
-    to { transform: scale(1.15) translateZ(0); }
-  }
-  
-  /* Slow pulse animation for badges */
-  .animate-pulse-slow {
-    animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    will-change: opacity;
-  }
-  
-  @keyframes pulse-slow {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
-  }
-  
-  /* Welding sparks animation */
-  .animate-sparkle {
-    animation: sparkle 8s linear infinite;
-  }
-  
-  @keyframes sparkle {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 0% 100%; }
-  }
-  
-  /* Slow bounce animation for scroll indicator */
-  .animate-bounce-slow {
-    animation: bounce-slow 2s infinite;
-    will-change: transform;
-  }
-  
-  @keyframes bounce-slow {
-    0%, 100% { transform: translateY(0) translateX(-50%) translateZ(0); }
-    50% { transform: translateY(-10px) translateX(-50%) translateZ(0); }
-  }
-  
-  /* Scroll animation for the scroll indicator dot */
-  .animate-scroll {
-    animation: scroll 1.5s ease-in-out infinite;
-    will-change: transform;
-  }
-  
-  @keyframes scroll {
-    0% { transform: translateY(0) translateZ(0); }
-    50% { transform: translateY(6px) translateZ(0); }
-    100% { transform: translateY(0) translateZ(0); }
-  }
-  
-  /* Fade-in animation */
-  .animate-fadeIn {
-    animation: fadeIn 0.3s ease-in forwards;
-  }
-  
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes gate-in { from { transform: translateX(-101%); } }
+@keyframes gate-open { from { transform: translateX(calc(100vw - 100%)); } }
+@keyframes leaf-open { from { transform: translateX(0); } }
+@keyframes faq-open { from { height: 0; opacity: 0; } to { height: auto; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes theme-slide { from { clip-path: inset(0 100% 0 0); } }
+@keyframes unveil { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* The one orchestrated moment: the gate slides open on the home page. */
+  .gate-hero[data-size="home"] .gate-leaf { animation: leaf-open 1.3s var(--ease-gate) 0.35s backwards; }
+  @media (min-width: 64rem) {
+    .gate-hero[data-size="home"] .gate { animation: gate-open 1.5s var(--ease-gate) 0.35s backwards; }
   }
 
-  /* Disable expensive animations on mobile to reduce GPU pressure and improve LCP */
-  @media (max-width: 768px) {
-    .animate-slow-zoom {
-      animation: none !important;
-      will-change: auto;
-      transform: scale(1.05) translateZ(0);
-    }
-    .animate-pulse-slow {
-      animation: none;
-      will-change: auto;
-    }
-    .animate-bounce-slow {
-      will-change: auto;
-    }
-    .animate-scroll {
-      will-change: auto;
-    }
-    .animate-spin-slow {
-      animation: none;
-    }
+  /* Photographs are uncovered sideways while scrolling into view, on the compositor. */
+  @supports (animation-timeline: view()) {
+    .unveil { animation: unveil linear both; animation-timeline: view(); animation-range: entry 5% entry 65%; }
   }
 
-  /* Content visibility optimization for below-fold sections */
-  .content-auto {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: theme-slide 0.6s var(--ease-gate); }
+}
 
-  /* Lightweight CSS animations to replace framer-motion */
-  .animate-fade-up {
-    animation: fadeUp 0.5s ease-out both;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .animate-fade-down {
-    animation: fadeDown 0.5s ease-out both;
-  }
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .animate-fade-left {
-    animation: fadeLeft 0.5s ease-out both;
-  }
-  @keyframes fadeLeft {
-    from { opacity: 0; transform: translateX(-30px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  .animate-fade-right {
-    animation: fadeRight 0.5s ease-out both;
-  }
-  @keyframes fadeRight {
-    from { opacity: 0; transform: translateX(30px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  .animate-fade-in-only {
-    animation: fadeInOnly 0.8s ease-out both;
-  }
-  @keyframes fadeInOnly {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .delay-100 { animation-delay: 100ms; }
-  .delay-200 { animation-delay: 200ms; }
-  .delay-300 { animation-delay: 300ms; }
-  .delay-400 { animation-delay: 400ms; }
-  .delay-500 { animation-delay: 500ms; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

@@ -1,14 +1,10 @@
-import { FaDoorOpen, FaBorderAll, FaTree } from "react-icons/fa";
-import React from "react";
-
-type IconType = React.ComponentType<{ className?: string; size?: number }>;
-
 export interface ServiceItem {
   title: string;
   href: string;
   linkText: string;
   description: string;
-  Icon: IconType;
+  image: string;
+  imageAlt: string;
 }
 
 export const servicesItems: ServiceItem[] = [
@@ -17,20 +13,23 @@ export const servicesItems: ServiceItem[] = [
     href: "/oferta#bramy",
     linkText: "Zobacz bramy na wymiar",
     description: "Solidne bramy przesuwne i skrzydłowe, dopasowane do Twojej posesji.",
-    Icon: FaDoorOpen,
+    image: "/portfolio/realizacja_31/WhatsApp Image 2026-09-11 at 18.59.06 (1).webp",
+    imageAlt: "Brama przesuwna z furtką i poziomym wypełnieniem",
   },
   {
     title: "Ogrodzenia",
     href: "/oferta#ogrodzenia",
     linkText: "Zobacz ogrodzenia systemowe",
     description: "Trwałe ogrodzenia frontowe i nowoczesne systemy ogrodzeniowe.",
-    Icon: FaBorderAll,
+    image: "/portfolio/realizacja_9/WhatsApp Image 2026-09-11 at 18.51.01.webp",
+    imageAlt: "Ogrodzenie frontowe z poziomym wypełnieniem",
   },
   {
     title: "Balustrady",
     href: "/oferta#balustrady",
     linkText: "Zobacz rodzaje balustrad",
     description: "Szklane, francuskie oraz metalowe z poręczą drewnianą, dopasowane do wnętrz i przestrzeni zewnętrznych.",
-    Icon: FaTree,
+    image: "/portfolio/realizacja_43/WhatsApp Image 2026-12-20 at 12.24.18 (2).jpeg",
+    imageAlt: "Balustrada typu harfa przy schodach",
   },
 ];

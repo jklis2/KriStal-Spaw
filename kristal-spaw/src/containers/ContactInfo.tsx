@@ -1,149 +1,61 @@
-import {
-  FaArrowRight,
-  FaClock,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaPhone,
-} from "react-icons/fa";
-
 import { business } from "@/lib/site";
 
 const { telephone, phoneHref, email, address, hours } = business;
-const emailHref = `mailto:${email}`;
-
-const contactItems = [
-  {
-    icon: FaPhone,
-    title: "Telefon",
-    content: telephone,
-    href: phoneHref,
-    ariaLabel: `Zadzwoń pod numer ${telephone}`,
-  },
-  {
-    icon: FaEnvelope,
-    title: "Email",
-    content: email,
-    href: emailHref,
-    ariaLabel: `Wyślij email na adres ${email}`,
-  },
-  {
-    icon: FaMapMarkerAlt,
-    title: "Adres",
-    content: `${address.streetAddress}\n${address.postalCode} ${address.addressLocality}`,
-  },
-  {
-    icon: FaClock,
-    title: "Godziny Otwarcia",
-    content: hours.map(({ label, opens, closes }) => `${label}: ${opens}–${closes}`).join("\n"),
-  },
-];
 
 export default function ContactInfo() {
   return (
-    <section className="space-y-8" aria-labelledby="contact-info-heading">
-      <div>
-        <div className="flex items-center gap-3 mb-6">
-          <div
-            className="w-10 h-10 rounded-full bg-weldingRed/10 flex items-center justify-center"
-            aria-hidden="true"
-          >
-            <FaEnvelope className="text-weldingRed" />
+    <section aria-labelledby="contact-info-heading">
+      <h2 id="contact-info-heading" className="text-d3">Informacje Kontaktowe</h2>
+      <p className="mt-3 text-muted">Skontaktuj się z nami, aby omówić swój projekt.</p>
+
+      <address className="mt-8 not-italic">
+        <dl className="[&>div]:border-t [&>div]:border-line [&>div]:py-5 [&_dt]:text-sm [&_dt]:text-muted">
+          <div>
+            <dt>Telefon</dt>
+            <dd className="mt-1">
+              <a
+                href={phoneHref}
+                aria-label={`Zadzwoń pod numer ${telephone}`}
+                className="whitespace-nowrap font-display text-[clamp(2.25rem,3.6vw,3.5rem)] font-extrabold leading-tight decoration-brass decoration-4 underline-offset-8 hover:underline"
+              >
+                {telephone}
+              </a>
+            </dd>
           </div>
-
-          <h2
-            id="contact-info-heading"
-            className="text-3xl font-oswald relative text-gray-900"
-          >
-            Informacje Kontaktowe
-          </h2>
-        </div>
-
-        <div
-          className="w-32 h-1 bg-gradient-to-r from-weldingRed to-ctaOrange mb-6"
-          aria-hidden="true"
-        />
-
-        <p className="font-roboto mb-8 text-gray-600">
-          Skontaktuj się z nami, aby omówić swój projekt.
-        </p>
-      </div>
-
-      <address className="space-y-6 animate-fade-in-only not-italic">
-        {contactItems.map((item, index) => (
-          <div
-            key={item.title}
-            className="flex items-start space-x-4 group animate-fade-up"
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            <div
-              className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0 transform transition-all duration-300 group-hover:scale-110 bg-weldingRed/20 group-hover:bg-weldingRed/30"
-              aria-hidden="true"
-            >
-              <item.icon className="text-weldingRed text-xl" />
-            </div>
-
-            <div className="flex-1">
-              <p className="font-oswald text-xl mb-1 transition-colors duration-300 group-hover:text-weldingRed text-gray-900">
-                {item.title}
-              </p>
-
-              {item.href ? (
-                <a
-                  href={item.href}
-                  aria-label={item.ariaLabel}
-                  className="whitespace-pre-line font-roboto text-gray-600 transition-colors duration-300 hover:text-weldingRed focus:outline-none focus:text-weldingRed"
-                >
-                  {item.content}
-                </a>
-              ) : (
-                <p className="whitespace-pre-line font-roboto text-gray-600">
-                  {item.content}
-                </p>
-              )}
-            </div>
+          <div>
+            <dt>Email</dt>
+            <dd className="mt-1">
+              <a href={`mailto:${email}`} aria-label={`Wyślij email na adres ${email}`} className="link break-words text-lg">
+                {email}
+              </a>
+            </dd>
           </div>
-        ))}
+          <div>
+            <dt>Adres</dt>
+            <dd className="mt-1 text-lg">
+              {address.streetAddress}<br />
+              {address.postalCode} {address.addressLocality}
+            </dd>
+          </div>
+          <div>
+            <dt>Godziny Otwarcia</dt>
+            <dd className="mt-1 text-lg">
+              {hours.map(({ label, opens, closes }) => (
+                <p key={label}>{label}: {opens}–{closes}</p>
+              ))}
+            </dd>
+          </div>
+        </dl>
       </address>
 
-      <div className="mt-12 p-6 rounded-lg border animate-fade-up delay-500 transition-all duration-300 bg-white border-gray-200 hover:border-weldingRed/30 shadow-sm">
-        <div className="flex items-center gap-3 mb-4">
-          <div
-            className="w-8 h-8 rounded-full bg-weldingRed/10 flex items-center justify-center"
-            aria-hidden="true"
-          >
-            <FaPhone className="text-weldingRed text-sm" />
-          </div>
-
-          <h3 className="text-xl font-oswald text-gray-900">
-            Umów się na konsultację
-          </h3>
-        </div>
-
-        <p className="font-roboto mb-4 text-gray-600">
+      <div className="border-t border-line pt-8">
+        <h3 className="text-d4">Umów się na konsultację</h3>
+        <p className="mb-6 mt-2 max-w-[48ch] text-muted">
           Chętnie pomożemy w realizacji Twojego projektu. Zadzwoń lub napisz do
           nas, aby umówić się na bezpłatną konsultację.
         </p>
-
-        <a
-          href={phoneHref}
-          aria-label={`Zadzwoń teraz pod numer ${telephone}`}
-          className="inline-flex items-center px-6 py-3 bg-weldingRed text-white font-oswald
-                   rounded-lg transition-all duration-300 hover:bg-ctaOrange hover:scale-[1.03] active:scale-[0.98]
-                   group relative overflow-hidden"
-        >
-          <span className="relative z-10 flex items-center">
-            <FaPhone className="mr-2" aria-hidden="true" />
-            <span>Zadzwoń teraz</span>
-            <FaArrowRight
-              className="ml-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"
-              aria-hidden="true"
-            />
-          </span>
-
-          <div
-            className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-ctaOrange to-weldingRed opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            aria-hidden="true"
-          />
+        <a href={phoneHref} aria-label={`Zadzwoń teraz pod numer ${telephone}`} className="btn btn-secondary">
+          Zadzwoń teraz
         </a>
       </div>
     </section>

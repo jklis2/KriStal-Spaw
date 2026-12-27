@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import SmallHeroSection from "@/components/ui/SmallHeroSection";
+import PageHero from "@/components/ui/PageHero";
 import OfferContent from "@/components/ui/OfferContent";
 import { offers } from "@/consts/offerItems";
 import { businessId, pageMetadata, webPage } from "@/lib/seo";
@@ -36,9 +36,11 @@ export default function Offer() {
   return (
     <>
       <JsonLd graph={graph} />
-      <SmallHeroSection
+      <PageHero
         title="Oferta usług"
         description="Wykonujemy bramy, ogrodzenia, balustrady oraz niestandardowe konstrukcje stalowe z montażem w województwach śląskim i małopolskim."
+        image="/portfolio/realizacja_40/WhatsApp Image 2026-12-20 at 11.56.13 (4).jpeg"
+        imagePosition="50% 40%"
       />
       <OfferContent offers={offers} />
     </>

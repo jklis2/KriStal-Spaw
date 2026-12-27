@@ -1,71 +1,79 @@
-import { FaArrowRight, FaTools } from "react-icons/fa";
+import ButtonLink from "@/components/ui/ButtonLink";
 import OfferCard from "@/components/ui/OfferCard";
 import SectionHeader from "@/components/ui/SectionHeader";
-import CTAButton from "@/components/ui/CTAButton";
 import type { OfferItem } from "@/consts/offerItems";
 
 interface OfferContentProps {
   offers: OfferItem[];
 }
 
+type Placement = Omit<React.ComponentProps<typeof OfferCard>, "offer">;
+
+const half = "(min-width: 1024px) 50vw, 100vw";
+const wide: Placement = {
+  className: "md:col-span-2 lg:col-span-12",
+  photo: "aspect-[4/3] sm:aspect-[20/9]",
+  sizes: "(min-width: 1600px) 1500px, 135vw",
+  wide: true,
+};
+
+// Placement follows the shape of each photograph. New offers fall back to a half-width card.
+const placements: Record<string, Placement> = {
+  bramy: wide,
+  "bramy-dwuskrzydlowe": { className: "lg:col-span-7", photo: "aspect-[3/2]", sizes: "(min-width: 1024px) 80vw, 140vw" },
+  ogrodzenia: { className: "lg:col-span-5 lg:mt-40", photo: "aspect-[3/2] lg:aspect-[6/5]", sizes: "(min-width: 1024px) 75vw, 140vw" },
+  balustrady: { className: "lg:col-span-5", photo: "aspect-[1/1] md:aspect-[3/2] lg:aspect-[1/1]", sizes: "(min-width: 1024px) 45vw, 110vw" },
+  "balustrady-wewnetrzne": { className: "lg:col-span-7 lg:mt-40", photo: "aspect-[3/2]", sizes: "(min-width: 1024px) 80vw, 140vw" },
+  "balustrady-szklane": wide,
+  "balustrady-francuskie": { className: "lg:col-span-7 lg:self-end", photo: "aspect-[3/2]", sizes: "(min-width: 1024px) 80vw, 140vw" },
+  "inne-projekty": { className: "lg:col-span-5", photo: "aspect-[4/5] md:aspect-[3/2] lg:aspect-[4/5]", sizes: "(min-width: 1024px) 40vw, 100vw" },
+};
+const fallback: Placement = { className: "lg:col-span-6", photo: "aspect-[3/2]", sizes: half };
+
 export default function OfferContent({ offers }: OfferContentProps) {
   return (
     <>
-      <section className="py-24 relative">
-        <div className="absolute top-20 left-10 w-24 h-24 rounded-full bg-weldingRed/10 blur-2xl"></div>
-        <div className="absolute bottom-20 right-10 w-32 h-32 rounded-full bg-ctaOrange/10 blur-3xl"></div>
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="animate-fade-up">
-            <SectionHeader
-              title="Zakres naszych usług"
-              subtitle="NASZA OFERTA"
-            >
+      <section className="py-section">
+        <div className="shell">
+          <SectionHeader title="Zakres naszych usług" subtitle="NASZA OFERTA">
+            <p>
               Konstrukcje stalowe, które łączą nowoczesny design z solidnym wykonaniem. Każdy projekt realizujemy z dbałością o detale, odpowiednią obróbkę materiału oraz estetyczne wykończenie. Oferujemy kompleksowe wykonanie bram, ogrodzeń, balustrad i elementów metalowych dopasowanych do charakteru posesji oraz oczekiwań klienta.
-            </SectionHeader>
-          </div>
-          <div className="grid md:grid-cols-2 gap-12">
-            {offers.map((offer, index) => (
-              <div
-                key={offer.id}
-                id={offer.id}
-                className="animate-fade-up scroll-mt-24"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <OfferCard {...offer} />
-              </div>
+            </p>
+          </SectionHeader>
+
+          <nav aria-label="Zakres naszych usług" className="mt-14 border-t border-line lg:mt-20">
+            <ul className="sm:grid sm:grid-cols-2 sm:gap-x-8">
+              {offers.map(({ id, title }) => (
+                <li key={id} className="border-b border-line">
+                  <a
+                    href={`#${id}`}
+                    className="block bg-[linear-gradient(rgb(var(--brass)),rgb(var(--brass)))] bg-[length:0%_100%] bg-no-repeat py-3 font-display text-d3 font-bold transition-[background-size,color,padding] duration-300 ease-gate hover:bg-[length:100%_100%] hover:pl-4 hover:text-brass-ink lg:py-4"
+                  >
+                    {title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-20 grid gap-x-8 gap-y-20 md:grid-cols-2 lg:mt-28 lg:grid-cols-12 lg:gap-y-28">
+            {offers.map((offer) => (
+              <OfferCard key={offer.id} offer={offer} {...(placements[offer.id] ?? fallback)} />
             ))}
           </div>
         </div>
       </section>
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-64 h-64 bg-weldingRed/5 rounded-full filter blur-3xl"></div>
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-ctaOrange/5 rounded-full filter blur-3xl"></div>
-        <div
-          className="max-w-4xl mx-auto px-6 text-center relative animate-fade-in-only"
-        >
-          <div className="inline-flex items-center justify-center p-3 bg-weldingRed/10 rounded-full mb-6">
-            <FaTools className="text-weldingRed text-xl" aria-hidden="true" />
-          </div>
-          <SectionHeader
-            title="Zrealizujemy Twój Projekt"
-          >
-            Skontaktuj się z nami, aby omówić szczegóły Twojego zamówienia.
-            Oferujemy bezpłatną wycenę i konsultację.
-          </SectionHeader>
-          <div className="mt-8 hover:scale-105 active:scale-[0.98] transition-transform duration-300 inline-block">
-            <CTAButton href="/kontakt" icon={<FaArrowRight />}>
-              Skontaktuj się z nami
-            </CTAButton>
-          </div>
-          <div className="absolute top-10 left-10 grid grid-cols-3 gap-2 opacity-20">
-            {[...Array(9)].map((_, i) => (
-              <div key={i} className="w-2 h-2 rounded-full bg-weldingRed"></div>
-            ))}
-          </div>
-          <div className="absolute bottom-10 right-10 grid grid-cols-3 gap-2 opacity-20">
-            {[...Array(9)].map((_, i) => (
-              <div key={i} className="w-2 h-2 rounded-full bg-ctaOrange"></div>
-            ))}
+
+      {/* Runs underneath the slats that lead into the footer. */}
+      <section className="-mb-[var(--edge-h)] bg-brass pb-[var(--edge-h)] text-brass-ink">
+        <div className="shell grid items-end gap-x-8 gap-y-8 py-20 lg:grid-cols-12 lg:py-28">
+          <h2 className="text-[clamp(3.75rem,14vw,15rem)] leading-[0.9] lg:col-span-8">Zrealizujemy Twój Projekt</h2>
+          <div className="lg:col-span-4">
+            <p className="max-w-[40ch] text-lead">
+              Skontaktuj się z nami, aby omówić szczegóły Twojego zamówienia.
+              Oferujemy bezpłatną wycenę i konsultację.
+            </p>
+            <ButtonLink href="/kontakt" variant="onBrass" className="mt-7">Skontaktuj się z nami</ButtonLink>
           </div>
         </div>
       </section>
